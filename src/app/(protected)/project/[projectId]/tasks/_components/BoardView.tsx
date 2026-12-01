@@ -8,9 +8,11 @@ import type { Task } from '@/lib/types';
 export default function BoardView({
   projectId,
   searchTerm,
+  view
 }: {
   projectId: string;
   searchTerm: string | null;
+  view: string
 }) {
   const [error, setError] = useState<'fetchError' | 'networkError' | null>(
     null
@@ -134,6 +136,7 @@ export default function BoardView({
           loadedTerm={loadedTerm}
           taskCount={taskCount[status]}
           fetchStatus={fetchStatus}
+          view={view}
         />
       ))}
     </div>
