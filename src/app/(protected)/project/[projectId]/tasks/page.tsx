@@ -99,17 +99,11 @@ export default function Tasks({
         headerControls={<ViewSelect />}
       />
       {/* <TaskDetailsModal taskId='a485ea1f-4c8d-42bf-91f2-cb9f6792de46' /> */}
-      <Link href={{
-        pathname: "/project/ddc3f2e6-588c-41d7-9d2f-3fc43fbf78ea/tasks/7148d2ab-d85f-4b2f-acb3-4a3fb049e45e", 
-        query: {
-          view: view
-        }
-        }}>View modal</Link>
 
       {isMobile ? (
         <MobileView projectId={projectId} />
       ) : view === 'board' ? (
-        <BoardView projectId={projectId} searchTerm={titleFromURL} />
+        <BoardView projectId={projectId} searchTerm={titleFromURL} view={view}/>
       ) : view === 'list' ? (
         <ListView projectId={projectId} searchTerm={titleFromURL} />
       ) : null}

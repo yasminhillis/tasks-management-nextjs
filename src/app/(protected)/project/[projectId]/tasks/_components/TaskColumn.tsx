@@ -14,7 +14,8 @@ type TaskColumnProps = {
   tasks: Task[];
   loadedTerm: string | null;
   taskCount: number; 
-  fetchStatus: 'loading' | 'success' | 'idle'
+  fetchStatus: 'loading' | 'success' | 'idle';
+  view: string
 };
 
 export default function TaskColumn({
@@ -26,7 +27,8 @@ export default function TaskColumn({
   tasks,
   loadedTerm,
   taskCount,
-  fetchStatus
+  fetchStatus,
+  view
 }: TaskColumnProps) {
   
   const router = useRouter();
@@ -98,6 +100,8 @@ export default function TaskColumn({
         <ColumnPopulatedState
           tasks={tasks}
           statusForDisplay={statusForDisplay}
+          view={view}
+          projectId={projectId}
         />
       )}
     </div>
