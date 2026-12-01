@@ -219,6 +219,7 @@ export default function ModalHeader() {
           extraStyles="md:bg-[#DAE2FF] md:card-id-badge md:px-2 md:py-[2px]"
         />
         <Select
+          onKeyDown={(e) => e.stopPropagation()}
           unstyled
           isSearchable={false}
           components={{
