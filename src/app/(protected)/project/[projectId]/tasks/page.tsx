@@ -43,6 +43,10 @@ export default function Tasks({
   }
 
   const debouncedInput = useDebounce(inputTitle);
+  console.log(pathname, 'pathname1');
+  console.log(titleFromURL, 'titleFromURL');
+  // console.log(trimmed, 'trimmed');
+  
   useEffect(() => {
     const trimmed = debouncedInput.trim()
     if (trimmed === titleFromURL) return;
@@ -55,6 +59,7 @@ export default function Tasks({
     router.replace(`${pathname}?${nextParams.toString()}`);
   }, [debouncedInput, titleFromURL, searchParams, router, pathname]);
 
+  console.log(pathname, 'pathname2');
   return (
     <PageWrapper fillHeight={isBoard}>
       <Header
