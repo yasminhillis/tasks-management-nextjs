@@ -108,7 +108,7 @@ export default function Tasks({
       {isMobile ? (
         <MobileView projectId={projectId} />
       ) : view === 'board' ? (
-        <BoardView projectId={projectId} searchTerm={titleFromURL} view={view}/>
+        <BoardView projectId={projectId} searchTerm={titleFromURL} />
       ) : view === 'list' ? (
         <ListView projectId={projectId} searchTerm={titleFromURL} />
       ) : null}
