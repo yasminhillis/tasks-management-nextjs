@@ -16,17 +16,8 @@ export default function ColumnPopulatedState({
   projectId: string;
 }) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const params = new URLSearchParams(searchParams.toString());
-  const createCardLink = () => {
-    console.log(params, 'params 873213uey');
 
-    // params.set('search', searchParams.toString())
-    return `${pathname}?${params.toString()}`;
-  };
-  const link = createCardLink();
-  console.log(link, 'link 55');
-  // /project/${projectId}/tasks/${task.id}
   return (
     <ul className="flex flex-col gap-3 flex-1 overflow-y-auto overflow-x-hidden min-h-0 mb-3 scrollbar">
       {tasks?.map((task) => {
