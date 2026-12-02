@@ -2,7 +2,7 @@ import { formatDate } from '@/app/(protected)/_utils/formatDate';
 import TaskCard from './TaskCard';
 import type { Task } from '@/lib/types';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 export default function ColumnPopulatedState({
   tasks,
