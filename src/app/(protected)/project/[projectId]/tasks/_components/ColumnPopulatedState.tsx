@@ -7,12 +7,10 @@ import { usePathname, useSearchParams } from 'next/navigation';
 export default function ColumnPopulatedState({
   tasks,
   statusForDisplay,
-  view,
   projectId,
 }: {
   tasks: Task[];
   statusForDisplay: string;
-  view: string;
   projectId: string;
 }) {
   const searchParams = useSearchParams();
