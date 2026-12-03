@@ -20,7 +20,7 @@ export default function ColumnPopulatedState({
     <ul className="flex flex-col gap-3 flex-1 overflow-y-auto overflow-x-hidden min-h-0 mb-3 scrollbar">
       {tasks?.map((task) => {
         const query = params.toString();
-        const cardLink =  `/project/${projectId}/tasks/${task.id}${query ? query : ''}`;
+        const cardLink = `/project/${projectId}/tasks/${task.id}${query ? `?${query}` : ''}`;
         return (
           <li key={task.id}>
             <Link href={cardLink}>

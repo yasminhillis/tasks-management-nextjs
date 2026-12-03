@@ -1,12 +1,13 @@
 import ModalBody from './ModalBody';
 import ModalFooter from './ModalFooter';
 import ModalHeader from './ModalHeader';
+import { TaskEpic, NullTaskEpic } from '@/lib/types';
 
-export default function LeftPanel() {
+export default function LeftPanel({ title, epic, id, fetchStatus, description }: {title: string, epic: TaskEpic | NullTaskEpic, id: string, fetchStatus: string, description: string | null}) {
   return (
-    <div className="flex flex-col flex-1  ">
-      <ModalHeader />
-      <ModalBody />
+    <div className="flex flex-col flex-1">
+      <ModalHeader title={title} epic={epic} id={id} fetchStatus={fetchStatus} />
+      <ModalBody description={description}/>
       <ModalFooter />
     </div>
   );

@@ -27,8 +27,7 @@ export default function TaskColumn({
   loadedTerm,
   taskCount,
   fetchStatus,
-  
-}: TaskColumnProps) {
+  }: TaskColumnProps) {
   
   const router = useRouter();
   const currentTerm = searchTerm ?? '';

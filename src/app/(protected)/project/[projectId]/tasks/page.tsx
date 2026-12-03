@@ -9,8 +9,6 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import useIsMobile from '@/hooks/use-is-mobile';
 import MobileView from './_components/MobileView';
 import { useDebounce } from '../hooks/useDebounce';
-import TaskDetailsModal from '../_components/TaskDetailsModal';
-import Link from 'next/link';
 
 export default function Tasks({
   params,
@@ -43,9 +41,6 @@ export default function Tasks({
   }
 
   const debouncedInput = useDebounce(inputTitle);
-  console.log(pathname, 'pathname1');
-  console.log(titleFromURL, 'titleFromURL');
-  // console.log(trimmed, 'trimmed');
   
   useEffect(() => {
     const trimmed = debouncedInput.trim()
@@ -59,7 +54,6 @@ export default function Tasks({
     router.replace(`${pathname}?${nextParams.toString()}`);
   }, [debouncedInput, titleFromURL, searchParams, router, pathname]);
 
-  console.log(pathname, 'pathname2');
   return (
     <PageWrapper fillHeight={isBoard}>
       <Header
@@ -103,7 +97,6 @@ export default function Tasks({
         }
         headerControls={<ViewSelect />}
       />
-      {/* <TaskDetailsModal taskId='a485ea1f-4c8d-42bf-91f2-cb9f6792de46' /> */}
 
       {isMobile ? (
         <MobileView projectId={projectId} />
