@@ -20,11 +20,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ task
         }
 
         const taskArr = await res.json();
+
         const task = taskArr[0];
-        console.log(task, 'task');
+
         if (task === undefined) {
             return Response.json({ message: 'Task not found' }, { status: 404 })
         }
+
         return Response.json({ message: 'Task details fetched successfully', task }, { status: 200 })
     } catch (error) {
         return Response.json({ message: 'Network error. Please check your connection try again' }, { status: 500 })
