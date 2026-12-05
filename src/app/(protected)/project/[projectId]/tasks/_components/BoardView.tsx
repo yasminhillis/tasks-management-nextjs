@@ -1,3 +1,4 @@
+'use client';
 import { Status } from '@/lib/types';
 import TaskColumn from './TaskColumn';
 import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';

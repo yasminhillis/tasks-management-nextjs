@@ -1,3 +1,4 @@
+'use client'
 import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';
 import { formatDate } from '@/app/(protected)/_utils/formatDate';
 import Initials from '@/components/Initials';
