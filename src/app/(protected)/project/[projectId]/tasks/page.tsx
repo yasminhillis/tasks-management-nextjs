@@ -2,9 +2,9 @@
 import { use, useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useDebounce } from '../hooks/useDebounce';
-import TaskList from './_components/TaskList';
+import Tasks from './_components/Tasks';
 
-export default function Tasks({
+export default function TasksPage({
   params,
 }: {
   params: Promise<{ projectId: string }>;
@@ -36,6 +36,6 @@ export default function Tasks({
   }, [debouncedInput, titleFromURL, searchParams, router, pathname]);
 
   return (
-    <TaskList projectId={projectId} view={view} inputTitle={inputTitle} titleFromURL={titleFromURL} handleSearch={handleSearchInputChange}/>
+    <Tasks projectId={projectId}/>
   );
 }

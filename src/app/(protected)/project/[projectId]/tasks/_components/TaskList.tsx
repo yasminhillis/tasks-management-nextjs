@@ -1,4 +1,5 @@
-import { useSearchParams } from 'next/navigation';
+'use client'
+
 import Header from '../../../_components/Header';
 import PageWrapper from '../../../_components/PageWrapper';
 import BoardView from './BoardView';
@@ -22,7 +23,6 @@ export default function TaskList({
   handleSearch: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }) {
   const isBoard = view === 'board';
-//   const { projectId } = use(params);
   const [projectName, setProjectName] = useState('');
   const { isMobile } = useIsMobile();
 
