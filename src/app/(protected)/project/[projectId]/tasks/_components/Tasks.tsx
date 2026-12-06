@@ -8,7 +8,7 @@ export default function Tasks({ projectId }: { projectId: string }) {
   const searchParams = useSearchParams();
   const titleFromURL = searchParams.get('search') ?? '';
   const [inputTitle, setInputTitle] = useState(titleFromURL);
-  const view = searchParams.get('view');
+  const view = searchParams.get('view') ?? 'board';
 
   function handleSearchInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     setInputTitle(e.target.value);
