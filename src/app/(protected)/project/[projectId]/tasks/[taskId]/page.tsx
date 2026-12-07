@@ -13,7 +13,7 @@ export default async function TaskDetailsModal({
   return (
     <div>
       <Tasks projectId={projectId}/>
-      <ModalWrapper>
+      <ModalWrapper projectId={projectId}>
         <TaskModal taskId={taskId} projectId={projectId} />
       </ModalWrapper>
     </div>
