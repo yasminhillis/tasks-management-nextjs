@@ -87,7 +87,7 @@ export default function TaskList({
         <BoardView projectId={projectId} searchTerm={titleFromURL} />
       ) : view === 'list' ? (
         <ListView projectId={projectId} searchTerm={titleFromURL} />
-      ) : null}
+      ) : <BoardView projectId={projectId} searchTerm={titleFromURL} />}
     </PageWrapper>
   );
 }
