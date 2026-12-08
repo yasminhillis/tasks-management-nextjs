@@ -32,7 +32,6 @@ export default function ModalWrapper({
 
   function handleBacDropClick(event: React.MouseEvent) {
     if (event.target === event.currentTarget) {
-      console.log('back drop clicked');
       handleClose();
     }
   }
