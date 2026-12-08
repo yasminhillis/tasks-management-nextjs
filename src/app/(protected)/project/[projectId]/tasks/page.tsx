@@ -1,7 +1,5 @@
 'use client';
-import { use, useEffect, useState } from 'react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useDebounce } from '../hooks/useDebounce';
+import { use } from 'react';
 import Tasks from './_components/Tasks';
 
 export default function TasksPage({
