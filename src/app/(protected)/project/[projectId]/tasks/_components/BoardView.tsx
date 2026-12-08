@@ -84,7 +84,6 @@ export default function BoardView({
         })
         .catch((err) => {
           if (controller.signal.aborted) return;
-          console.log(err, 'err');
           setError(err instanceof TypeError ? 'networkError' : 'fetchError');
         });
     }

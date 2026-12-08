@@ -24,9 +24,7 @@ export default function EpicCard({
 }: EpicCardProps) {
   const router = useRouter();
 
-  return (
-    console.log(id, 'id'),
-    
+  return (    
     <Card
       onClick={() => sendEpicIdToParent(id)}
       extraStyles="shadow-sm md:border-l-[4px] md:border-l-[#004E32] w-full"
