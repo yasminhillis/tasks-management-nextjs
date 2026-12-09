@@ -25,22 +25,21 @@ export default function ListTable({
     'loading' | 'success' | 'fetchError' | 'networkError'
   >('loading');
   const [loadedTerm, setLoadedTerm] = useState('');
-  const [currentPage, setCurrentPage] = useState(1)
 
   const [retryCount, setRetryCount] = useState(0);
-  const [totalPages, setToalPages] = useState(0)
+  const [totalPages, setToalPages] = useState(0);
   const router = useRouter();
-  const searchParams = useSearchParams()
-  
+  const searchParams = useSearchParams();
+  const currentPage = Math.max(1, Number(searchParams.get('page')) || 1);
   const fetchTasks = useCallback(
-    async (page = currentPage,signal: AbortSignal) => {
+    async (page = currentPage, signal: AbortSignal) => {
       try {
         const offset = (page - 1) * COLUMN_PAGE_SIZE;
         console.log(offset, 'offset');
-        
+
         let url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}`;
         console.log(url, 'url 333');
-        
+
         if (searchTerm)
           url = `/api/tasks?projectId=${projectId}&title=${encodeURIComponent(searchTerm)}`;
         setTaskFetchStatus('loading');
@@ -51,7 +50,7 @@ export default function ListTable({
         }
         const { tasks, taskCount } = await res.json();
         setTasks(tasks);
-        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE))
+        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE));
         setLoadedTerm(searchTerm ?? '');
         setTaskFetchStatus('success');
       } catch (error: unknown) {
@@ -71,7 +70,7 @@ export default function ListTable({
     const controller = new AbortController();
     fetchTasks(currentPage, controller.signal);
     return () => controller.abort();
-  }, [fetchTasks, retryCount]);
+  }, [fetchTasks, currentPage, retryCount]);
 
   const statusColor = {
     IN_PROGRESS: { bg: '#CDDDFF', text: '#374763' },
@@ -106,23 +105,13 @@ export default function ListTable({
     );
   }
 
-  function handlePageChange(page: number){
-    console.log(page, 'page 55');
-    // setTaskFetchStatus('loading');
-    // setRetryCount((prev) => prev + 1);
-    const params = new URLSearchParams(searchParams.toString()); 
-    console.log(params, 'params 33');
+  function handlePageChange(page: number) {
+    const params = new URLSearchParams(searchParams.toString());
     params.set('page', String(page));
-    router.push(`?${params.toString()}`)
-    
-    const controller = new AbortController();
-    fetchTasks(page, controller.signal);
-    setCurrentPage(page)
-    
+    router.push(`?${params.toString()}`);
   }
 
   console.log(tasks, 'tasks 99');
-  
 
   const isSearching = !!searchTerm;
   const isEmpty = tasks.length === 0;
@@ -236,15 +225,23 @@ export default function ListTable({
                 </tr>
               ))}
               <tr>
-                <td colSpan={5} className='w-full px-6 py-4'>
-                  <div  className="flex gap-2 justify-end">
-                    <button className='cursor-pointer disabled:cursor-not-allowed'  disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>
+                <td colSpan={5} className="w-full px-6 py-4">
+                  <div className="flex gap-2 justify-end">
+                    <button
+                      className="cursor-pointer disabled:cursor-not-allowed"
+                      disabled={currentPage === 1}
+                      onClick={() => handlePageChange(currentPage - 1)}
+                    >
                       <PreviousIcon />
                     </button>
-                    <span className='caption-xs pr-2 pl-2'>
+                    <span className="caption-xs pr-2 pl-2">
                       page {currentPage} of {totalPages}
                     </span>
-                    <button className='cursor-pointer disabled:cursor-not-allowed' disabled={currentPage === totalPages}  onClick={() => handlePageChange(currentPage + 1)}>
+                    <button
+                      className="cursor-pointer disabled:cursor-not-allowed"
+                      disabled={currentPage === totalPages}
+                      onClick={() => handlePageChange(currentPage + 1)}
+                    >
                       <NextIcon />
                     </button>
                   </div>
