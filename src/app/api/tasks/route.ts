@@ -5,8 +5,8 @@ export async function GET(req: NextRequest) {
     const projectId = req.nextUrl.searchParams.get('projectId'); 
     const status = req.nextUrl.searchParams.get('status');
     const title = req.nextUrl.searchParams.get('title')?.trim() || null;
-    const offset = req.nextUrl.searchParams.get('offset') || 0;
-    const limit = req.nextUrl.searchParams.get('limit') || 10;
+    const offset = req.nextUrl.searchParams.get('offset');
+    const limit = req.nextUrl.searchParams.get('limit');
     
     try {
         let url = `${process.env.SUPABASE_URL}/rest/v1/project_tasks?project_id=eq.${projectId}&limit=${limit}&offset=${offset}`
@@ -35,6 +35,8 @@ export async function GET(req: NextRequest) {
         const totalCount = contentRange ? Number(contentRange.split('/')[1]) : 0
         
         const tasks =  await res.json(); 
+        console.log(totalCount, 'total count');
+        
         
         return Response.json({success: true, message: 'tasks fetched successfully', tasks, taskCount: totalCount},  {status: res.status})
     } catch (error) {

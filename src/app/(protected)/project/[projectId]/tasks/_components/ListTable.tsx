@@ -1,13 +1,16 @@
-'use client'
+'use client';
 import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';
 import { formatDate } from '@/app/(protected)/_utils/formatDate';
 import Initials from '@/components/Initials';
 import { useCallback, useEffect, useState } from 'react';
 import type { Task } from '@/lib/types';
 import type { Status } from '@/lib/types';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import ListTableLoadingState from './ListTableLoadingState';
 import ListViewSearchEmptyState from './ListViewSearchEmptyState';
+import NextIcon from '@/components/icons/NextIcon';
+import PreviousIcon from '@/components/icons/PreviousIcon';
+import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 
 export default function ListTable({
   projectId,
@@ -19,32 +22,40 @@ export default function ListTable({
   const [tasks, setTasks] = useState<Task[]>([]);
 
   const [taskFetchStatus, setTaskFetchStatus] = useState<
-  'loading' | 'success' | 'fetchError' | 'networkError'
+    'loading' | 'success' | 'fetchError' | 'networkError'
   >('loading');
-  const [loadedTerm, setLoadedTerm] = useState('')
+  const [loadedTerm, setLoadedTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1)
 
-
-  const [retryCount, setRetryCount] = useState(0)
-
+  const [retryCount, setRetryCount] = useState(0);
+  const [totalPages, setToalPages] = useState(0)
   const router = useRouter();
-
+  const searchParams = useSearchParams()
+  
   const fetchTasks = useCallback(
-    async (signal: AbortSignal) => {
+    async (page = currentPage,signal: AbortSignal) => {
       try {
-        let url = `/api/tasks?projectId=${projectId}`;
-        if (searchTerm) url = `/api/tasks?projectId=${projectId}&title=${encodeURIComponent(searchTerm)}`;
-        setTaskFetchStatus('loading')
+        const offset = (page - 1) * COLUMN_PAGE_SIZE;
+        console.log(offset, 'offset');
+        
+        let url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}`;
+        console.log(url, 'url 333');
+        
+        if (searchTerm)
+          url = `/api/tasks?projectId=${projectId}&title=${encodeURIComponent(searchTerm)}`;
+        setTaskFetchStatus('loading');
         const res = await fetch(url, { signal: signal });
         if (!res.ok) {
           setTaskFetchStatus('fetchError');
           return;
         }
-        const { tasks } = await res.json();
+        const { tasks, taskCount } = await res.json();
         setTasks(tasks);
-        setLoadedTerm(searchTerm ?? '')
+        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE))
+        setLoadedTerm(searchTerm ?? '');
         setTaskFetchStatus('success');
-      } catch(error: unknown) {
-        if (error instanceof Error && error.name === 'AbortError') return 
+      } catch (error: unknown) {
+        if (error instanceof Error && error.name === 'AbortError') return;
         setTaskFetchStatus('networkError');
       }
     },
@@ -53,12 +64,12 @@ export default function ListTable({
 
   function retryFetchTasks() {
     setTaskFetchStatus('loading');
-    setRetryCount(prev => prev + 1)
+    setRetryCount((prev) => prev + 1);
   }
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchTasks(controller.signal);
+    fetchTasks(currentPage, controller.signal);
     return () => controller.abort();
   }, [fetchTasks, retryCount]);
 
@@ -95,10 +106,28 @@ export default function ListTable({
     );
   }
 
-  const isSearching = !!searchTerm; 
-  const isEmpty = tasks.length === 0; 
+  function handlePageChange(page: number){
+    console.log(page, 'page 55');
+    // setTaskFetchStatus('loading');
+    // setRetryCount((prev) => prev + 1);
+    const params = new URLSearchParams(searchParams.toString()); 
+    console.log(params, 'params 33');
+    params.set('page', String(page));
+    router.push(`?${params.toString()}`)
+    
+    const controller = new AbortController();
+    fetchTasks(page, controller.signal);
+    setCurrentPage(page)
+    
+  }
+
+  console.log(tasks, 'tasks 99');
+  
+
+  const isSearching = !!searchTerm;
+  const isEmpty = tasks.length === 0;
   const currentTerm = searchTerm ?? '';
-  const isLoading = taskFetchStatus !== 'success' || currentTerm !== loadedTerm
+  const isLoading = taskFetchStatus !== 'success' || currentTerm !== loadedTerm;
 
   return isLoading ? (
     <ListTableLoadingState />
@@ -121,7 +150,9 @@ export default function ListTable({
           </tr>
         </thead>
         <tbody>
-          {isEmpty && isSearching ? <ListViewSearchEmptyState /> : isEmpty && !isSearching ? (
+          {isEmpty && isSearching ? (
+            <ListViewSearchEmptyState />
+          ) : isEmpty && !isSearching ? (
             <tr>
               <td colSpan={5}>
                 <div className="flex flex-col items-center justify-center gap-4 h-[280px]">
@@ -152,57 +183,74 @@ export default function ListTable({
               </td>
             </tr>
           ) : (
-            tasks.map((task) => (
-              <tr key={task.id} className="border-t border-t-[#F1F3FF]">
-                <td className="table-cell-id px-6 py-[18.5px]">
-                  {task.task_id}
-                </td>
-                <td className="table-cell-title px-6 py-[18.5px]">
-                  {task.title}
-                </td>
-                <td className="w-[137px] px-6 py-[18.5px]">
-                  <div
-                    className="table-status-badge status-pill bg-blue-300 whitespace-nowrap"
-                    style={{
-                      backgroundColor: statusColor[task.status as Status]?.bg,
-                      color: statusColor[task.status as Status]?.text,
-                    }}
-                  >
-                    {task.status?.replaceAll('_', ' ')}
+            <>
+              {tasks.map((task) => (
+                <tr key={task.id} className="border-t border-t-[#F1F3FF]">
+                  <td className="table-cell-id px-6 py-[18.5px]">
+                    {task.task_id}
+                  </td>
+                  <td className="table-cell-title px-6 py-[18.5px]">
+                    {task.title}
+                  </td>
+                  <td className="w-[137px] px-6 py-[18.5px]">
+                    <div
+                      className="table-status-badge status-pill bg-blue-300 whitespace-nowrap"
+                      style={{
+                        backgroundColor: statusColor[task.status as Status]?.bg,
+                        color: statusColor[task.status as Status]?.text,
+                      }}
+                    >
+                      {task.status?.replaceAll('_', ' ')}
+                    </div>
+                  </td>
+                  <td className="table-cell-date w-[139px] px-6 py-[18.5px] whitespace-nowrap">
+                    {task.due_date ? formatDate(task.due_date) : 'No due date'}
+                  </td>
+                  <td className="table-cell-assignee w-[163px] px-6 py-[18.5px] whitespace-nowrap">
+                    {task.assignee?.name ? (
+                      <div className="flex items-center gap-3">
+                        <Initials
+                          name={task.assignee.name}
+                          mode="desktop"
+                          state="success"
+                          extraStyles="w-[28px] h-[28px] task-card-avatar rounded-full bg-red-200"
+                        />
+                        <h4 className="table-cell-assignee">
+                          {task.assignee.name}
+                        </h4>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3">
+                        <span className="rounded-full w-[28px] h-[28px] text-[#4F5F7B] bg-[#E8EDFF] inline-flex justify-center items-center">
+                          <span
+                            className="material-symbols-outlined"
+                            style={{ fontSize: '16px' }}
+                          >
+                            person_off
+                          </span>
+                        </span>
+                        <h4 className="table-cell-assignee">Unassigned</h4>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <td colSpan={5} className='w-full px-6 py-4'>
+                  <div  className="flex gap-2 justify-end">
+                    <button className='cursor-pointer disabled:cursor-not-allowed'  disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>
+                      <PreviousIcon />
+                    </button>
+                    <span className='caption-xs pr-2 pl-2'>
+                      page {currentPage} of {totalPages}
+                    </span>
+                    <button className='cursor-pointer disabled:cursor-not-allowed' disabled={currentPage === totalPages}  onClick={() => handlePageChange(currentPage + 1)}>
+                      <NextIcon />
+                    </button>
                   </div>
                 </td>
-                <td className="table-cell-date w-[139px] px-6 py-[18.5px] whitespace-nowrap">
-                  {task.due_date ? formatDate(task.due_date) : 'No due date'}
-                </td>
-                <td className="table-cell-assignee w-[163px] px-6 py-[18.5px] whitespace-nowrap">
-                  {task.assignee?.name ? (
-                    <div className="flex items-center gap-3">
-                      <Initials
-                        name={task.assignee.name}
-                        mode="desktop"
-                        state="success"
-                        extraStyles="w-[28px] h-[28px] task-card-avatar rounded-full bg-red-200"
-                      />
-                      <h4 className="table-cell-assignee">
-                        {task.assignee.name}
-                      </h4>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-3">
-                      <span className="rounded-full w-[28px] h-[28px] text-[#4F5F7B] bg-[#E8EDFF] inline-flex justify-center items-center">
-                        <span
-                          className="material-symbols-outlined"
-                          style={{ fontSize: '16px' }}
-                        >
-                          person_off
-                        </span>
-                      </span>
-                      <h4 className="table-cell-assignee">Unassigned</h4>
-                    </div>
-                  )}
-                </td>
               </tr>
-            ))
+            </>
           )}
         </tbody>
       </table>
