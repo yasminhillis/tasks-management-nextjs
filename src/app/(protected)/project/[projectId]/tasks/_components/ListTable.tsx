@@ -31,17 +31,21 @@ export default function ListTable({
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentPage = Math.max(1, Number(searchParams.get('page')) || 1);
+
   const fetchTasks = useCallback(
-    async (page = currentPage, signal: AbortSignal) => {
+    async (page: number, signal: AbortSignal) => {
       try {
-        const offset = (page - 1) * COLUMN_PAGE_SIZE;
+        let offset = (page - 1) * COLUMN_PAGE_SIZE;
         console.log(offset, 'offset');
 
         let url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}`;
         console.log(url, 'url 333');
 
-        if (searchTerm)
-          url = `/api/tasks?projectId=${projectId}&title=${encodeURIComponent(searchTerm)}`;
+        if (searchTerm) {
+          url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}&title=${encodeURIComponent(searchTerm)}`;
+          console.log(url, 'url 4444');
+        }
+
         setTaskFetchStatus('loading');
         const res = await fetch(url, { signal: signal });
         if (!res.ok) {
@@ -110,8 +114,6 @@ export default function ListTable({
     params.set('page', String(page));
     router.push(`?${params.toString()}`);
   }
-
-  console.log(tasks, 'tasks 99');
 
   const isSearching = !!searchTerm;
   const isEmpty = tasks.length === 0;
@@ -235,7 +237,7 @@ export default function ListTable({
                       <PreviousIcon />
                     </button>
                     <span className="caption-xs pr-2 pl-2">
-                      page {currentPage} of {totalPages}
+                      Page {currentPage} of {totalPages}
                     </span>
                     <button
                       className="cursor-pointer disabled:cursor-not-allowed"
