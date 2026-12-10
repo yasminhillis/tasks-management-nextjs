@@ -27,6 +27,7 @@ export default function Tasks({ projectId }: { projectId: string }) {
     } else {
       nextParams.delete('search');
     }
+    nextParams.set('page', '1')
     router.replace(`${pathname}?${nextParams.toString()}`);
   }, [debouncedInput, titleFromURL, searchParams, router, pathname]);
   return (
