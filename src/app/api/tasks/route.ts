@@ -25,17 +25,8 @@ export async function GET(req: NextRequest) {
             headers: { ...resHeaders, Prefer: 'count=exact' }
         });
 
-        //     "error": {
-        //     "code": "PGRST103",
-        //     "details": "An offset of 80 was requested, but there are only 23 rows.",
-        //     "hint": null,
-        //     "message": "Requested range not satisfiable"
-        // }
-
         if (!res.ok) {
             const error = await res.json();
-            console.log(error, 'error');
-            console.log(error.code === "PGRST103");
             
             if (error.code === 'PGRST103') {
                 return Response.json(
@@ -51,8 +42,6 @@ export async function GET(req: NextRequest) {
         const totalCount = contentRange ? Number(contentRange.split('/')[1]) : 0
 
         const tasks = await res.json();
-        console.log(totalCount, 'total count');
-
 
         return Response.json({ success: true, message: 'tasks fetched successfully', tasks, taskCount: totalCount }, { status: res.status })
     } catch (error) {

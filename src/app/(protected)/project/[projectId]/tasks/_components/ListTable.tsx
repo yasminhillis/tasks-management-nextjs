@@ -30,25 +30,20 @@ export default function ListTable({
   const [totalPages, setToalPages] = useState(0);
   const router = useRouter();
   const searchParams = useSearchParams();
-  // const currentPage = Math.max(1, Number(searchParams.get('page')) || 1);
   const pageParam = Number(searchParams.get('page'));
 
   const currentPage =
     Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
-  console.log(currentPage, 'currentPage 888');
 
   const fetchTasks = useCallback(
     async (page: number, signal: AbortSignal) => {
       try {
         let offset = (page - 1) * COLUMN_PAGE_SIZE;
-        console.log(offset, 'offset');
 
         let url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}`;
-        console.log(url, 'url 333');
 
         if (searchTerm) {
           url = `/api/tasks?projectId=${projectId}&offset=${offset}&limit=${COLUMN_PAGE_SIZE}&title=${encodeURIComponent(searchTerm)}`;
-          console.log(url, 'url 4444');
         }
 
         setTaskFetchStatus('loading');
