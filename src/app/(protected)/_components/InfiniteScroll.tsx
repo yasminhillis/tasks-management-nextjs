@@ -31,11 +31,11 @@ export default function InfiniteScroll({
     });
     if (bottomRef.current) observer.observe(bottomRef.current);
     return () => observer.disconnect();
-  }, [currentPage, totalPages]);
+  }, [currentPage, totalPages, onScroll]);
 
 
   return (
-    <div className="md:hidden">
+    <div>
       <div ref={bottomRef} className="h-[1px]"></div>
     </div>
   );
