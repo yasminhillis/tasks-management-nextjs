@@ -30,7 +30,12 @@ export default function ListTable({
   const [totalPages, setToalPages] = useState(0);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentPage = Math.max(1, Number(searchParams.get('page')) || 1);
+  // const currentPage = Math.max(1, Number(searchParams.get('page')) || 1);
+  const pageParam = Number(searchParams.get('page'));
+
+  const currentPage =
+    Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
+  console.log(currentPage, 'currentPage 888');
 
   const fetchTasks = useCallback(
     async (page: number, signal: AbortSignal) => {
@@ -49,12 +54,20 @@ export default function ListTable({
         setTaskFetchStatus('loading');
         const res = await fetch(url, { signal: signal });
         if (!res.ok) {
+          const error = await res.json();
+          if (error.message === 'page is out of range') {
+            const params = new URLSearchParams(searchParams.toString());
+            params.set('page', '1'); 
+            router.replace(`?${params.toString()}`)
+            return;
+          }
           setTaskFetchStatus('fetchError');
           return;
         }
         const { tasks, taskCount } = await res.json();
         setTasks(tasks);
-        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE));
+        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE))
+       
         setLoadedTerm(searchTerm ?? '');
         setTaskFetchStatus('success');
       } catch (error: unknown) {
@@ -62,7 +75,7 @@ export default function ListTable({
         setTaskFetchStatus('networkError');
       }
     },
-    [projectId, searchTerm]
+    [projectId, searchTerm, searchParams, router]
   );
 
   function retryFetchTasks() {
