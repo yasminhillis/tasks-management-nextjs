@@ -4,6 +4,7 @@ import ColumnPopulatedState from './ColumnPopulatedState';
 import ColumnLoadingState from './ColumnLoadingState';
 import { shimmer } from '../../../_components/loadingStyle';
 import type { Task } from '@/lib/types';
+import InfiniteScroll from '@/app/(protected)/_components/InfiniteScroll';
 
 type TaskColumnProps = {
   statusForRequest: string;
@@ -15,6 +16,11 @@ type TaskColumnProps = {
   loadedTerm: string | null;
   taskCount: number; 
   fetchStatus: 'loading' | 'success' | 'idle';
+  fetchNextPage: (page: number, statusRequest: string) => Promise<void>;
+  currentPage: Record<string, number>;
+  totalCount: Record<string, number>
+  pageSize: number;
+  isColumnLoading: boolean;
 };
 
 export default function TaskColumn({
@@ -27,6 +33,11 @@ export default function TaskColumn({
   loadedTerm,
   taskCount,
   fetchStatus,
+  fetchNextPage,
+  currentPage,
+  totalCount,
+  pageSize,
+  isColumnLoading
   }: TaskColumnProps) {
   
   const router = useRouter();
@@ -95,11 +106,25 @@ export default function TaskColumn({
           isSearching={isSearching}
         />
       ) : (
+        <>
         <ColumnPopulatedState
           tasks={tasks}
           statusForDisplay={statusForDisplay}
           projectId={projectId}
+          fetchNextPage={fetchNextPage}
+          currentPage={currentPage[statusForRequest] ?? 1}
+          totalCount={taskCount}
+          pageSize={pageSize}
+          status={statusForRequest}
+          isColumnLoading={isColumnLoading}
         />
+        {/* <InfiniteScroll 
+          currentPage={currentPage[statusForRequest] ?? 1}
+          totalCount={taskCount}
+          pageSize={pageSize}
+          onScroll={(page) => fetchNextPage(page, statusForRequest)}
+        /> */}
+        </>
       )}
     </div>
   );

@@ -22,7 +22,7 @@ export default function InfiniteScroll({
   useEffect(() => {    
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        if (isFetchingRef.current || currentPage === totalPages) return;
+        if (isFetchingRef.current || currentPage >= totalPages) return;
         isFetchingRef.current = true;
         onScroll(currentPage + 1).finally(
           () => (isFetchingRef.current = false)
