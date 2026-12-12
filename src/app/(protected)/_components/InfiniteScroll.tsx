@@ -22,7 +22,7 @@ export default function InfiniteScroll({
   useEffect(() => {    
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        if (isFetchingRef.current || currentPage === totalPages) return;
+        if (isFetchingRef.current || currentPage >= totalPages) return;
         isFetchingRef.current = true;
         onScroll(currentPage + 1).finally(
           () => (isFetchingRef.current = false)
@@ -31,11 +31,11 @@ export default function InfiniteScroll({
     });
     if (bottomRef.current) observer.observe(bottomRef.current);
     return () => observer.disconnect();
-  }, [currentPage, totalPages]);
+  }, [currentPage, totalPages, onScroll]);
 
 
   return (
-    <div className="md:hidden">
+    <div>
       <div ref={bottomRef} className="h-[1px]"></div>
     </div>
   );

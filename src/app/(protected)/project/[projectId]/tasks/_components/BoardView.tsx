@@ -40,6 +40,8 @@ export default function BoardView({
 
   const statusArr = Object.values(Status).map((status) => status);
 
+  const [currentPage, setCurrentPage] = useState<Record<string, number>>({});
+  const [isColumnLoading, setIsColumnLoading] = useState<Record<string, boolean>>({});
   async function fetchTasksByStatus(
     page: number,
     title: string | null,
@@ -47,6 +49,9 @@ export default function BoardView({
     statusForRequest: string
   ) {
     const offset = (page - 1) * COLUMN_PAGE_SIZE;
+    console.log(offset, 'offest');
+    console.log(statusForRequest, 'status');
+
     let url = `/api/tasks?projectId=${projectId}&status=${statusForRequest}&limit=${COLUMN_PAGE_SIZE}&offset=${offset}`;
     if (title)
       url = `/api/tasks?projectId=${projectId}&status=${statusForRequest}&limit=${COLUMN_PAGE_SIZE}&offset=${offset}&title=${encodeURIComponent(title)}`;
@@ -54,6 +59,9 @@ export default function BoardView({
     const res = await fetch(url, { signal });
 
     if (!res.ok) {
+      const error = await res.json();
+      console.log(error, 'error');
+
       throw new Error('fetchError');
     }
     const { tasks, taskCount } = await res.json();
@@ -81,6 +89,9 @@ export default function BoardView({
           }
           setFetchStatus('success');
           setLoadedTerm(searchTerm);
+          setCurrentPage(
+            Object.fromEntries(statusArr.map((status) => [status, 1]))
+          );
         })
         .catch((err) => {
           if (controller.signal.aborted) return;
@@ -91,6 +102,79 @@ export default function BoardView({
     buildBoard();
     return () => controller.abort();
   }, [projectId, searchTerm, retryCount]);
+
+  // console.log(currentPage, 'current page');
+
+  // async function fetchNextPage(page: number, statusRequest: string) {
+  //   const controller = new AbortController();
+  //   const { tasks } = await fetchTasksByStatus(
+  //     page,
+  //     searchTerm,
+  //     controller.signal,
+  //     statusRequest
+  //   );
+  //   console.log(tasks, 'tasks 777');
+  //   // setLoadMore(
+  //   //   Object.fromEntries(
+  //   //     statusArr.map(([status]) => {
+  //   //       if (status === statusRequest) {
+  //   //         return [status, true];
+  //   //       } else return [status, false];
+  //   //     })
+  //   //   )
+  //   // );
+
+  //   setTaskMap((prev) => ({
+  //     ...prev,
+  //     [statusRequest]: [...(prev[statusRequest] ?? []), ...tasks],
+  //   }));
+
+  //   // setTaskMap(prev => ({...prev, [statusRequest]: [...(prev[statusRequest] ?? []), ...tasks]}))
+  // }
+
+  async function fetchNextPage(page: number, statusRequest: string) {
+  const controller = new AbortController();
+
+  setIsColumnLoading((prev) => ({
+    ...prev,
+    [statusRequest]: true,
+  }));
+
+  try {
+    const { tasks } = await fetchTasksByStatus(
+      page,
+      searchTerm,
+      controller.signal,
+      statusRequest
+    );
+
+    setTaskMap((prev) => ({
+      ...prev,
+      [statusRequest]: [...(prev[statusRequest] ?? []), ...tasks],
+    }));
+
+    setCurrentPage((prev) => ({
+      ...prev,
+      [statusRequest]: page,
+    }));
+  } finally {
+    setIsColumnLoading((prev) => ({
+      ...prev,
+      [statusRequest]: false,
+    }));
+  }
+}
+
+  // fetchNextPage(2, 'TO_DO')
+  // console.log(taskMap, 'task map 9999');
+
+//   useEffect(() => {
+//   if (fetchStatus === 'success') {
+//     fetchNextPage(2, 'TO_DO');
+//   }
+// }, [fetchStatus]);
+  
+  // console.log(loadMore, 'loadMore');
 
   if (error === 'fetchError') {
     return (
@@ -134,6 +218,11 @@ export default function BoardView({
           loadedTerm={loadedTerm}
           taskCount={taskCount[status]}
           fetchStatus={fetchStatus}
+          fetchNextPage={fetchNextPage}
+          currentPage={currentPage}
+          totalCount={taskCount}
+          pageSize={COLUMN_PAGE_SIZE}
+          isColumnLoading={isColumnLoading[status]}
         />
       ))}
     </div>

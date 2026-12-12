@@ -3,15 +3,29 @@ import TaskCard from './TaskCard';
 import type { Task } from '@/lib/types';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import InfiniteScroll from '@/app/(protected)/_components/InfiniteScroll';
+import LoadingTaskCard from './LoadingTaskCard';
 
 export default function ColumnPopulatedState({
   tasks,
   statusForDisplay,
   projectId,
+  fetchNextPage,
+  currentPage,
+  totalCount,
+  pageSize,
+  status,
+  isColumnLoading
 }: {
   tasks: Task[];
   statusForDisplay: string;
   projectId: string;
+  fetchNextPage: (page: number, statusRequest: string) => Promise<void>;
+  currentPage: number;
+  totalCount: number;
+  pageSize: number;
+  status: string;
+  isColumnLoading: boolean
 }) {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
@@ -34,6 +48,15 @@ export default function ColumnPopulatedState({
           </li>
         );
       })}
+      { isColumnLoading && <LoadingTaskCard />  }
+      <li>
+        <InfiniteScroll
+          currentPage={currentPage}
+          totalCount={totalCount}
+          pageSize={pageSize}
+          onScroll={(page) => fetchNextPage(page, status)}
+        />
+      </li>
     </ul>
   );
 }
