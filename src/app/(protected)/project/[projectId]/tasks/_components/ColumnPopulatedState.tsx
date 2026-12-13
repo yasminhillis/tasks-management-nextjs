@@ -15,7 +15,8 @@ export default function ColumnPopulatedState({
   totalCount,
   pageSize,
   status,
-  isColumnLoading
+  isColumnLoading,
+  loadMoreError,
 }: {
   tasks: Task[];
   statusForDisplay: string;
@@ -25,7 +26,8 @@ export default function ColumnPopulatedState({
   totalCount: number;
   pageSize: number;
   status: string;
-  isColumnLoading: boolean
+  isColumnLoading: boolean;
+  loadMoreError: boolean;
 }) {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
@@ -48,7 +50,13 @@ export default function ColumnPopulatedState({
           </li>
         );
       })}
-      { isColumnLoading && <LoadingTaskCard />  }
+      {loadMoreError && (
+        <div className='text-red-500 error-sm px-2 py-3 mb-2 text-center bg-red-300/10 p-3 mb-3 rounded-sm'>
+          <h5 className='mb-2'>Network error</h5>
+          <button className='bg-gray-300/40 px-2 py-1 rounded-sm cursor-pointer'>Retry</button>
+        </div>
+      )}
+      {isColumnLoading && <LoadingTaskCard />}
       <li>
         <InfiniteScroll
           currentPage={currentPage}

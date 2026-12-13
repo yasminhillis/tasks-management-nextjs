@@ -20,6 +20,7 @@ type TaskColumnProps = {
   totalCount: Record<string, number>
   pageSize: number;
   isColumnLoading: boolean;
+  loadMoreError: boolean;
 };
 
 export default function TaskColumn({
@@ -35,7 +36,8 @@ export default function TaskColumn({
   fetchNextPage,
   currentPage,
   pageSize,
-  isColumnLoading
+  isColumnLoading,
+  loadMoreError
   }: TaskColumnProps) {
   
   const router = useRouter();
@@ -114,6 +116,7 @@ export default function TaskColumn({
           pageSize={pageSize}
           status={statusForRequest}
           isColumnLoading={isColumnLoading}
+          loadMoreError={loadMoreError}
         />
       )}
     </div>
