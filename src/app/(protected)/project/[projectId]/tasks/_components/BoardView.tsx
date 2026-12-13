@@ -128,7 +128,6 @@ export default function BoardView({
         [statusRequest]: page,
       }));
     } catch(error){
-      // console.log(error);
       if (error instanceof TypeError && error.message === 'Failed to fetch') {
         setLoadMoreError(true)
       }
