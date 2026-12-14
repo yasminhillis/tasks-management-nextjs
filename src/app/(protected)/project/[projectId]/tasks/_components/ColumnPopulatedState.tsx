@@ -63,6 +63,8 @@ export default function ColumnPopulatedState({
           totalCount={totalCount}
           pageSize={pageSize}
           onScroll={(page) => fetchNextPage(page, status)}
+          hasError={loadMoreError}
+          isLoading={isColumnLoading}
         />
       </li>
     </ul>
