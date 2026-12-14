@@ -26,7 +26,8 @@ export default function Epics() {
   const [mobileCurrentPage, setMobileCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [isFetched, setIsFetched] = useState(false);
-
+  const [isNextPageLoading, setIsNextPageLoading] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState('')
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const pageParam = Number(searchParams.get('page'));
@@ -108,15 +109,16 @@ export default function Epics() {
 
   async function loadMore(page: number) {
     try {
+      setLoadMoreError('')
       const offset = (page - 1) * EPICS_PAGE_SIZE;
+      setIsNextPageLoading(true)
       const res = await fetch(
         `/api/epics?projectId=${projectId}&limit=${EPICS_PAGE_SIZE}&offset=${offset}&order=created_at.asc`
       );
 
       if (!res.ok) {
-        const error = await res.json();
-        setFetchStatus('failed');
-        setError(error.message || 'Epic fetching failed');
+        const error = await res.json()
+        setLoadMoreError(error.message || 'Epic fetching failed')
         return;
       }
 
@@ -128,11 +130,10 @@ export default function Epics() {
       });
       setMobileCurrentPage(page);
       setTotalCount(totalCount);
-      setIsFetched(true);
-      setFetchStatus('success');
     } catch (error) {
-      setError('Network error. Please try again later');
-      setFetchStatus('failed');
+      setLoadMoreError('Network error. Please try again later')
+    } finally {
+      setIsNextPageLoading(false)
     }
   }
 
@@ -182,8 +183,8 @@ export default function Epics() {
         currentPage={mobileCurrentPage}
         pageSize={EPICS_PAGE_SIZE}
         onScroll={loadMore}
-        hasError={fetchStatus === 'failed'}
-        isLoading={fetchStatus === 'loading'}
+        hasError={Boolean(loadMoreError)}
+        isLoading={isNextPageLoading}
       />
     </PageWrapper>
   );
