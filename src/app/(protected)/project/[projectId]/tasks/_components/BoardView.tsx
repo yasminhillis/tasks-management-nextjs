@@ -37,7 +37,9 @@ export default function BoardView({
   const [retryCount, setRetryCount] = useState(0);
 
   const [taskMap, setTaskMap] = useState<Record<string, Task[]>>({ '': [] });
-  const [loadMoreError, setLoadMoreError] = useState(false)
+  const [loadMoreError, setLoadMoreError] = useState<Record<string, boolean>>(
+    {}
+  );
 
   const statusArr = Object.values(Status).map((status) => status);
 
@@ -127,13 +129,14 @@ export default function BoardView({
         ...prev,
         [statusRequest]: page,
       }));
-    } catch(error){
+    } catch (error) {
       if (error instanceof TypeError && error.message === 'Failed to fetch') {
-        setLoadMoreError(true)
+        setLoadMoreError((prev) => ({
+          ...prev,
+          [statusRequest]: true,
+        }));
       }
-    }
-    
-    finally {
+    } finally {
       setIsColumnLoading((prev) => ({
         ...prev,
         [statusRequest]: false,
@@ -188,7 +191,7 @@ export default function BoardView({
           totalCount={taskCount}
           pageSize={COLUMN_PAGE_SIZE}
           isColumnLoading={isColumnLoading[status]}
-          loadMoreError={loadMoreError}
+          loadMoreError={loadMoreError[status]}
         />
       ))}
     </div>
