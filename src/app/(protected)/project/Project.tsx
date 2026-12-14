@@ -115,6 +115,8 @@ export default function Project() {
         currentPage={currentMobilePage}
         pageSize={PROJECTS_PAGE_SIZE}
         onScroll={loadMore}
+        hasError={fetchingStatus === 'failed'}
+        isLoading={fetchingStatus === 'loading'}
       />
     </PageWrapper>
   );
