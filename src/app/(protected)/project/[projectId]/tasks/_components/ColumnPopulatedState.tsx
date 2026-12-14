@@ -27,7 +27,7 @@ export default function ColumnPopulatedState({
   pageSize: number;
   status: string;
   isColumnLoading: boolean;
-  loadMoreError: boolean;
+  loadMoreError: boolean;  
 }) {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
