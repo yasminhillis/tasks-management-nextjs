@@ -6,6 +6,8 @@ type InfiniteScrollProps = {
   totalCount: number;
   pageSize: number;
   onScroll: (page: number) => Promise<void>;
+  hasError: boolean;
+  isLoading: boolean
 };
 
 export default function InfiniteScroll({
@@ -13,13 +15,17 @@ export default function InfiniteScroll({
   totalCount,
   pageSize,
   onScroll,
+  hasError,
+  isLoading
 }: InfiniteScrollProps) {
   
   const totalPages = Math.ceil(totalCount / pageSize);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isFetchingRef = useRef(false);
 
-  useEffect(() => {    
+  useEffect(() => {  
+    const sentinel = bottomRef.current;  
+    if (!sentinel || hasError || isLoading) return;
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         if (isFetchingRef.current || currentPage >= totalPages) return;
@@ -29,9 +35,9 @@ export default function InfiniteScroll({
         );
       }
     });
-    if (bottomRef.current) observer.observe(bottomRef.current);
+    if (sentinel) observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [currentPage, totalPages, onScroll]);
+  }, [currentPage, totalPages, onScroll, hasError, isLoading]);
 
 
   return (
