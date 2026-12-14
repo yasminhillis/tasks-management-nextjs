@@ -21,6 +21,7 @@ type TaskColumnProps = {
   pageSize: number;
   isColumnLoading: boolean;
   loadMoreError: boolean;
+  retryLoadMore: (status: string) => void
 };
 
 export default function TaskColumn({
@@ -37,7 +38,8 @@ export default function TaskColumn({
   currentPage,
   pageSize,
   isColumnLoading,
-  loadMoreError
+  loadMoreError,
+  retryLoadMore
   }: TaskColumnProps) {
   
   const router = useRouter();
@@ -117,6 +119,7 @@ export default function TaskColumn({
           status={statusForRequest}
           isColumnLoading={isColumnLoading}
           loadMoreError={loadMoreError}
+          retryLoadMore={retryLoadMore}
         />
       )}
     </div>

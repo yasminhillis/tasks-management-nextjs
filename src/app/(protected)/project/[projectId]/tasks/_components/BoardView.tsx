@@ -144,6 +144,14 @@ export default function BoardView({
     }
   }
 
+  function retryLoadMore(statusRequest: string) {
+    setLoadMoreError((prev) => ({
+      ...prev,
+      [statusRequest]: false,
+    }));
+    fetchNextPage(currentPage[statusRequest] + 1, statusRequest);
+  }
+
   if (error === 'fetchError') {
     return (
       <ErrorScreen
@@ -192,6 +200,7 @@ export default function BoardView({
           pageSize={COLUMN_PAGE_SIZE}
           isColumnLoading={isColumnLoading[status]}
           loadMoreError={loadMoreError[status]}
+          retryLoadMore={retryLoadMore}
         />
       ))}
     </div>
