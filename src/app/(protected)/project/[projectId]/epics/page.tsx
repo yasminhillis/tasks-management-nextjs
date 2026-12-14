@@ -182,6 +182,8 @@ export default function Epics() {
         currentPage={mobileCurrentPage}
         pageSize={EPICS_PAGE_SIZE}
         onScroll={loadMore}
+        hasError={fetchStatus === 'failed'}
+        isLoading={fetchStatus === 'loading'}
       />
     </PageWrapper>
   );
