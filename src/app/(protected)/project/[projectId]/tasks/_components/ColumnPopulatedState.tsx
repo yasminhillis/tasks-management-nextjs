@@ -28,7 +28,7 @@ export default function ColumnPopulatedState({
   pageSize: number;
   status: string;
   isColumnLoading: boolean;
-  loadMoreError: boolean;  
+  loadMoreError: string;  
   retryLoadMore: (status: string) => void
 }) {
   const searchParams = useSearchParams();
@@ -53,10 +53,12 @@ export default function ColumnPopulatedState({
         );
       })}
       {loadMoreError && (
-        <div className='text-red-500 error-sm px-2 py-3 mb-2 text-center bg-red-300/10 p-3 mb-3 rounded-sm'>
-          <h5 className='mb-2'>Network error</h5>
-          <button className='bg-gray-300/40 px-2 py-1 rounded-sm cursor-pointer' onClick={() => retryLoadMore(status)}>Retry</button>
-        </div>
+          <li className="rounded-md border border-red-200 bg-red-50 p-3 error-sm text-xs">
+          <div className="flex flex-col justify-center items-center gap-3">
+            <h5 className="text-center leading-normal">{loadMoreError}</h5>
+            <button className='bg-gray-300/40  px-2 py-1 rounded-sm cursor-pointer' onClick={() => retryLoadMore(status)}>Retry</button>
+          </div>
+        </li>
       )}
       {isColumnLoading && <LoadingTaskCard />}
       <li>
@@ -65,7 +67,7 @@ export default function ColumnPopulatedState({
           totalCount={totalCount}
           pageSize={pageSize}
           onScroll={(page) => fetchNextPage(page, status)}
-          hasError={loadMoreError}
+          hasError={Boolean(loadMoreError)}
           isLoading={isColumnLoading}
         />
       </li>
