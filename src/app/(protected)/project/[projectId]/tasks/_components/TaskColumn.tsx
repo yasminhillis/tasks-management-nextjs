@@ -20,7 +20,7 @@ type TaskColumnProps = {
   totalCount: Record<string, number>
   pageSize: number;
   isColumnLoading: boolean;
-  loadMoreError: boolean;
+  loadMoreError: string;
   retryLoadMore: (status: string) => void
 };
 

@@ -37,7 +37,7 @@ export default function BoardView({
   const [retryCount, setRetryCount] = useState(0);
 
   const [taskMap, setTaskMap] = useState<Record<string, Task[]>>({ '': [] });
-  const [loadMoreError, setLoadMoreError] = useState<Record<string, boolean>>(
+  const [loadMoreError, setLoadMoreError] = useState<Record<string, string>>(
     {}
   );
 
@@ -130,12 +130,17 @@ export default function BoardView({
         [statusRequest]: page,
       }));
     } catch (error) {
-      if (error instanceof TypeError && error.message === 'Failed to fetch') {
-        setLoadMoreError((prev) => ({
-          ...prev,
-          [statusRequest]: true,
-        }));
+      let message = '';
+      if (error instanceof TypeError) {
+        message = `You're offline. Check your connection and try again`;
+      } else {
+        message = `Couldn't load more tasks. Please try again`;
       }
+
+      setLoadMoreError((prev) => ({
+        ...prev,
+        [statusRequest]: message,
+      }));
     } finally {
       setIsColumnLoading((prev) => ({
         ...prev,
@@ -147,7 +152,7 @@ export default function BoardView({
   function retryLoadMore(statusRequest: string) {
     setLoadMoreError((prev) => ({
       ...prev,
-      [statusRequest]: false,
+      [statusRequest]: '',
     }));
     fetchNextPage(currentPage[statusRequest] + 1, statusRequest);
   }
