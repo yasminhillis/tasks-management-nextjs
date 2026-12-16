@@ -9,6 +9,8 @@ export async function GET(req: NextRequest) {
     const limit = req.nextUrl.searchParams.get('limit');
 
     try {
+        await new Promise((resolve) => setTimeout(resolve, 6000));
+
         let url = `${process.env.SUPABASE_URL}/rest/v1/project_tasks?project_id=eq.${projectId}&limit=${limit}&offset=${offset}`
 
         if (status) {
