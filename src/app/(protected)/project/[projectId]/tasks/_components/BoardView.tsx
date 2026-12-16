@@ -2,7 +2,7 @@
 import { Status } from '@/lib/types';
 import TaskColumn from './TaskColumn';
 import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 import type { Task } from '@/lib/types';
 
@@ -47,6 +47,7 @@ export default function BoardView({
   const [isColumnLoading, setIsColumnLoading] = useState<
     Record<string, boolean>
   >({});
+  const controllersRef = useRef<Record<string, AbortController>>({});
   async function fetchTasksByStatus(
     page: number,
     title: string | null,
@@ -101,12 +102,27 @@ export default function BoardView({
     }
 
     buildBoard();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      // console.log('project a cleared');
+      Object.values(controllersRef.current).forEach((controller) => {
+        controller.abort();
+      });
+    };
   }, [projectId, searchTerm, retryCount]);
+
+  useEffect(() => {
+    console.log('BoardView mounted');
+
+    return () => {
+      console.log('BoardView unmounted');
+    };
+  }, []);
 
   async function fetchNextPage(page: number, statusRequest: string) {
     const controller = new AbortController();
-
+    controllersRef.current[statusRequest] = controller;
+    // await new Promise((resolve) => setTimeout(resolve, 6000));
     setIsColumnLoading((prev) => ({
       ...prev,
       [statusRequest]: true,
@@ -116,7 +132,7 @@ export default function BoardView({
       const { tasks } = await fetchTasksByStatus(
         page,
         searchTerm,
-        controller.signal,
+        controllersRef.current[statusRequest].signal,
         statusRequest
       );
 
@@ -146,6 +162,10 @@ export default function BoardView({
         ...prev,
         [statusRequest]: false,
       }));
+
+      if (controllersRef.current[statusRequest] === controller) {
+        delete controllersRef.current[statusRequest];
+      }
     }
   }
 
@@ -184,6 +204,8 @@ export default function BoardView({
       />
     );
   }
+
+  console.log(taskMap, 'task map');
 
   return (
     <div className="flex gap-6 w-[990px] h-[calc(100vh-190px)] overflow-x-scroll">
