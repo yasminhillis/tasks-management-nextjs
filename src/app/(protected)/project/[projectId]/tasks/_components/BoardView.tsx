@@ -104,25 +104,15 @@ export default function BoardView({
     buildBoard();
     return () => {
       controller.abort();
-      // console.log('project a cleared');
       Object.values(controllersRef.current).forEach((controller) => {
         controller.abort();
       });
     };
   }, [projectId, searchTerm, retryCount]);
 
-  useEffect(() => {
-    console.log('BoardView mounted');
-
-    return () => {
-      console.log('BoardView unmounted');
-    };
-  }, []);
-
   async function fetchNextPage(page: number, statusRequest: string) {
     const controller = new AbortController();
     controllersRef.current[statusRequest] = controller;
-    // await new Promise((resolve) => setTimeout(resolve, 6000));
     setIsColumnLoading((prev) => ({
       ...prev,
       [statusRequest]: true,
