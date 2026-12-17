@@ -1,4 +1,4 @@
-export default function PreviousIcon() {
+export default function PreviousIcon({disabled}: {disabled: boolean}) {
   return (
     <svg
       width="5"
@@ -9,7 +9,7 @@ export default function PreviousIcon() {
     >
       <path
         d="M3.5 7L0 3.5L3.5 0L4.31667 0.816667L1.63333 3.5L4.31667 6.18333L3.5 7V7"
-        fill="#434654"
+        fill={`${disabled ? '#9CA3AF' : "#434654"}`}
       />
     </svg>
   );

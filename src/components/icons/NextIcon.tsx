@@ -1,4 +1,4 @@
-export default function NextIcon() {
+export default function NextIcon({disabled}: {disabled: boolean}) {
   return (
     <svg
       width="5"
@@ -9,7 +9,7 @@ export default function NextIcon() {
     >
       <path
         d="M2.68333 3.5L0 0.816667L0.816667 0L4.31667 3.5L0.816667 7L0 6.18333L2.68333 3.5V3.5"
-        fill="#434654"
+        fill={`${disabled ? '#9CA3AF' : "#434654"}`}
       />
     </svg>
   );
