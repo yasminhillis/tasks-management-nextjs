@@ -52,8 +52,8 @@ export default function ListTable({
           const error = await res.json();
           if (error.message === 'page is out of range') {
             const params = new URLSearchParams(searchParams.toString());
-            params.set('page', '1'); 
-            router.replace(`?${params.toString()}`)
+            params.set('page', '1');
+            router.replace(`?${params.toString()}`);
             return;
           }
           setTaskFetchStatus('fetchError');
@@ -61,8 +61,8 @@ export default function ListTable({
         }
         const { tasks, taskCount } = await res.json();
         setTasks(tasks);
-        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE))
-       
+        setToalPages(Math.ceil(taskCount / COLUMN_PAGE_SIZE));
+
         setLoadedTerm(searchTerm ?? '');
         setTaskFetchStatus('success');
       } catch (error: unknown) {
@@ -239,20 +239,20 @@ export default function ListTable({
                   <div className="flex gap-2 justify-end">
                     <button
                       className="cursor-pointer disabled:cursor-not-allowed"
-                      disabled={currentPage === 1}
                       onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage === 1}
                     >
-                      <PreviousIcon />
+                      <PreviousIcon disabled={currentPage === 1}/>
                     </button>
                     <span className="caption-xs pr-2 pl-2">
                       Page {currentPage} of {totalPages}
                     </span>
                     <button
                       className="cursor-pointer disabled:cursor-not-allowed"
-                      disabled={currentPage === totalPages}
                       onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === totalPages}
                     >
-                      <NextIcon />
+                      <NextIcon disabled={currentPage === totalPages}/>
                     </button>
                   </div>
                 </td>
