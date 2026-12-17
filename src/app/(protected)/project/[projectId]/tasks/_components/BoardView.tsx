@@ -112,7 +112,6 @@ export default function BoardView({
 
   async function fetchNextPage(page: number, statusRequest: string) {
     if (controllersRef.current[statusRequest]) return;
-    console.log(`STARTING REQUEST: ${statusRequest}, page ${page}`);
     const controller = new AbortController();
     controllersRef.current[statusRequest] = controller;
     setIsColumnLoading((prev) => ({
@@ -137,7 +136,6 @@ export default function BoardView({
         ...prev,
         [statusRequest]: page,
       }));
-      console.log(`FINISHED REQUEST: ${statusRequest}, page ${page}`);
     } catch (error) {
       let message = '';
       if (error instanceof TypeError) {
@@ -169,13 +167,6 @@ export default function BoardView({
     }));
     fetchNextPage(currentPage[statusRequest] + 1, statusRequest);
   }
-
-  useEffect(() => {
-    if (fetchStatus === 'success') {
-      fetchNextPage(2, 'TO_DO');
-      fetchNextPage(2, 'TO_DO');
-    }
-  }, [fetchStatus]);
 
   if (error === 'fetchError') {
     return (
