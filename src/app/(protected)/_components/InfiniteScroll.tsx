@@ -28,19 +28,15 @@ export default function InfiniteScroll({
     if (!sentinel || hasError || isLoading) return;
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        // console.log('SENTINEL IS VISIBLE');
         if (isFetchingRef.current || currentPage >= totalPages) return;
         isFetchingRef.current = true;
-        // console.log('REQUESTING PAGE:', currentPage + 1);
         onScroll(currentPage + 1).finally(
           () => (isFetchingRef.current = false)
         );
       }
     });
     if (sentinel) observer.observe(sentinel);
-    return () => {
-      // console.log('observer unmounted');
-      
+    return () => {      
       observer.disconnect();
     }
   }, [currentPage, totalPages, onScroll, hasError, isLoading]);
