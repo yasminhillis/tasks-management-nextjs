@@ -24,7 +24,7 @@ export default function MobileTaskCard({
         <div className="flex justify-between gap-3 items-start">
           <div className="flex-1 min-w-0">
             <span className="task-card-label">{taskId}</span>
-            <h3 className="task-card-title">{title}</h3>
+            <h3 className="body-md-medium">{title}</h3>
           </div>
           <CardIdBadge id={status} extraStyles="px-2 py-1 mt-1 shrink-0" />
         </div>

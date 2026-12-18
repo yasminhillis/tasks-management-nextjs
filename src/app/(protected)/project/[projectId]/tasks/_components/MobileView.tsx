@@ -7,7 +7,6 @@ import type { Task } from '@/lib/types';
 import InfiniteScroll from '@/app/(protected)/_components/InfiniteScroll';
 import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 import MobileViewLoadingState from './MobileViewLoadingState';
-import MobileTaskCardLoading from './MobileTaskCardLoading';
 
 export default function MobileView({
   projectId,
