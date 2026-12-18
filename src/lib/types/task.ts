@@ -15,6 +15,16 @@ export type Task = {
     assignee?: Member;
 }
 
+export type CreateTaskInput = {
+  project_id: string;
+  title: string;
+  description?: string;
+  epic_id?: string;
+  assignee_id?: string;
+  due_date?: string;
+  status?: Status;
+};
+
 export type EpicTask = {
     assignee: Pick<Member, 'email' | 'name' | 'role' & {id : string}>,
     created_at: string
