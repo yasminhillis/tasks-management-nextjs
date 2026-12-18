@@ -81,7 +81,7 @@ export default function TaskList({
       />
 
       {isMobile ? (
-        <MobileView projectId={projectId} />
+        <MobileView projectId={projectId} searchTerm={titleFromURL} />
       ) : view === 'board' ? (
         // titleFromUrl
         <BoardView projectId={projectId} searchTerm={titleFromURL} />

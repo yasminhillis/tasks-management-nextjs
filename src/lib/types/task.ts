@@ -3,15 +3,15 @@ import type { Member } from "./members"
 import type { Epic } from "./epic";
 
 export type Task = {
-    task_id?: string,
+    task_id: string,
     id?: string,
     project_id: string
     title: string
     assignee_id?: string
     description?: string
-    due_date?: string | undefined
-    epic_id?: string
-    status?: Status,
+    due_date?: string | null
+    epic_id?: string | null
+    status: Status,
     assignee?: Member;
 }
 
