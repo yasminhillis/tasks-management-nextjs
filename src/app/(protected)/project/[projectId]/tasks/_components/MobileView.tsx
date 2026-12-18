@@ -78,13 +78,15 @@ export default function MobileView({
   return (
     <ul className="flex flex-col gap-3">
       {tasks.map((task) => (
+        console.log(task, 'task 99'),
+        
         <li key={task.task_id}>
           <MobileTaskCard
             taskId={task.task_id}
             title={task.title}
             assigneeName={task.assignee?.name ?? 'Unassigned'}
             dueDate={task.due_date ?? 'No due date'}
-            status={task.status}
+            status={task.status.replaceAll('_', ' ')}
           />
         </li>
       ))}
