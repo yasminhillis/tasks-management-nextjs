@@ -77,9 +77,7 @@ export default function MobileView({
   }
   return (
     <ul className="flex flex-col gap-3">
-      {tasks.map((task) => (
-        console.log(task, 'task 99'),
-        
+      {tasks.map((task) => (        
         <li key={task.task_id}>
           <MobileTaskCard
             taskId={task.task_id}
