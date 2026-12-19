@@ -36,8 +36,6 @@ export default function MobileView({
           controller.signal
         );
 
-        console.log(tasks, 'tasks from fetch tasks');
-
         setFetchStatus('success');
         setTotalCount(taskCount);
         setTasks(tasks);
