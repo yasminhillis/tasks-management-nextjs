@@ -196,8 +196,6 @@ export default function BoardView({
     );
   }
 
-  // console.log(taskMap, 'task map');
-
   return (
     <div className="flex gap-6 w-[990px] h-[calc(100vh-190px)] overflow-x-scroll">
       {statusArr.map((status) => (
