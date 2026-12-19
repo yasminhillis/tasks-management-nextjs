@@ -71,7 +71,7 @@ export default function NavbarClient() {
   return (
     <>
       <header
-        className={`font-sans z-90 flex items-center justify-between md:justify-end px-5 py-3 md:px-6 md:py-3 border-b border-b-[#0000001A] bg-[#F9F9FF] w-full`}
+        className={`font-sans z-90 flex items-center justify-between md:justify-end px-5 py-3 md:px-6 md:py-3 border-b border-b-[#0000001A] bg-[#F9F9FF] bg-yellow-100 `}
       >
         {logoutStatus && (
           <div
@@ -126,7 +126,7 @@ export default function NavbarClient() {
                     </span>
                   </div>
                 </div>
-                <hr className="text-gray-400 w-full" />
+                <hr className="text-gray-400" />
                 <div
                   onClick={logUserOut}
                   className="flex items-center gap-2 text-[#BA1A1A] hover:text-[#e72020] cursor-pointer font-medium"

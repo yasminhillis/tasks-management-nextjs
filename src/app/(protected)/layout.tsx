@@ -7,11 +7,11 @@ export default function ProtectedLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex relative min-h-screen">
+    <div className="flex h-screen">
       <Sidebar />
-      <div className="flex flex-col flex-1 relative">
+      <div className="flex flex-col flex-1">
         <Navbar />
-        <main className='min-w-0'>{children}</main>
+        <main className='flex-1 overflow-y-auto'>{children}</main>
         <BottomBar />
       </div>
     </div>

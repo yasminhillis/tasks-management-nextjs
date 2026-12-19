@@ -33,28 +33,25 @@ export default function Sidebar() {
         ></div>
       )}
       <div
-        className={`flex flex-col justify-between bg-[#F1F3FF]
-                    ${isSidebarOpen ? 'w-[224px]' : 'w-[70px]'}
-                    fixed top-0 left-0 z-50
-                    ${isMobileOpen ? 'block' : 'hidden'}
-                    flex-shrink-0
-                    md:flex md:sticky md:top-0 md:min-h-screen md:z-auto
-                    md:left-auto md:relative-none overflow-y-auto
-                    `}
+        className={` bg-[#F1F3FF] bg-red-100
+          p-4 fixed top-0 left-0 h-full z-50
+          ${isMobileOpen ? 'hidden' : 'block'}
+          md:block  md:static
+                    flex-shrink-0`}
       >
         <div className="flex flex-col justify-between h-full">
           <div>
-            <header className="pl-7 pb-8 mt-4 pr-4 backdrop-blur-md">
+            <header className={` pb-8 mt-4 backdrop-blur-md`}>
               <Logo isExpanded={isSidebarOpen} />
             </header>
 
             <div
-              className={`px-4 ${isSidebarOpen ? 'max-w-[224px]' : 'px-0'} flex flex-col gap-4 `}
+              className={`flex flex-col gap-1 ${isSidebarOpen ? 'pr-2' : ''}`}
             >
               {items.map((item) => (
                 <Link
                   key={item.label}
-                  className={`flex items-center py-[10px] cursor-pointer text-sm font-medium ${item.href.split('?')[0] === pathname ? 'bg-white text-[#003D9B]' : 'text-[#041B3C99] hover:text-primary-container'} transition-colors rounded-sm ${isSidebarOpen ? 'px-3 gap-2' : 'justify-center px-0'} md:px-3 md:rounded-sm`}
+                  className={`flex items-center cursor-pointer text-sm font-medium ${item.href.split('?')[0] === pathname ? 'bg-white text-[#003D9B]' : 'text-[#041B3C99] hover:text-primary-container'} transition-colors rounded-sm ${isSidebarOpen ? 'px-3 py-[10px] gap-2' : 'justify-center px-0'} md:px-3 md:rounded-sm`}
                   href={item.href}
                   style={{
                     fontVariationSettings: item.mobileIconFilled
@@ -78,14 +75,14 @@ export default function Sidebar() {
           </div>
           <div className="text-sm font-sans font-medium flex flex-col justify-start border-t border-t-[#C3C6D633]">
             <div
-              className={`text-slate-900 hidden md:flex md:items-center md:gap-2 md:px-7 md:py-[10px] hover:text-slate-600 transition-colors cursor-pointer ${isSidebarOpen ? '' : 'rotate-180'}`}
+              className={`text-slate-900 hidden md:flex md:items-center md:gap-2  md:py-[10px] hover:text-slate-600 transition-colors cursor-pointer ${isSidebarOpen ? '' : 'rotate-180'}`}
               onClick={() => dispatch(toggleSidebar())}
             >
               <span className="material-symbols-outlined">chevron_left</span>
               {isSidebarOpen && <div>Collapse</div>}
             </div>
 
-            <div className="text-[#BA1A1A] flex items-center gap-2 px-7 py-[10px] hover:text-[#f96363] transition-colors cursor-pointer">
+            <div className="text-[#BA1A1A] flex items-center gap-2 py-[10px] hover:text-[#f96363] transition-colors cursor-pointer">
               <span
                 className="material-symbols-outlined"
                 style={{ fontSize: '20px' }}
