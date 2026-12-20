@@ -71,7 +71,7 @@ export default function NavbarClient() {
   return (
     <>
       <header
-        className={`font-sans z-90 flex items-center justify-between md:justify-end px-5 py-3 md:px-6 md:py-3 border-b border-b-[#0000001A] bg-[#F9F9FF] bg-yellow-100 `}
+        className={`font-sans z-90 flex items-center justify-between md:justify-end px-5 py-3 md:px-6 md:py-3 border-b border-b-[#0000001A] bg-[#F9F9FF]`}
       >
         {logoutStatus && (
           <div
