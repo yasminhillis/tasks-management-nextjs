@@ -19,11 +19,17 @@ export default function Project() {
   const [currentMobilePage, setMobileCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const searchParams = useSearchParams()
+
+  const [loadingMoreFetchStatus, setLoadingMoreFetchStatus] = useState<
+    'idle' | 'loading' | 'success' | 'fetchError' | 'networkError'
+  >('idle');
+
+  const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const pageParam = Number(searchParams.get('page'));
-  const currentPage = Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
+  const currentPage =
+    Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -37,10 +43,10 @@ export default function Project() {
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  function handlePageChange(page: number){
+  function handlePageChange(page: number) {
     const params = new URLSearchParams(searchParams.toString());
     params.set('page', String(page));
-    router.push(`${pathname}?${params.toString()}`)
+    router.push(`${pathname}?${params.toString()}`);
   }
 
   async function fetchProjects(page: number) {
@@ -69,28 +75,32 @@ export default function Project() {
   }
 
   async function loadMore(page: number) {
-    const offset = (page - 1) * PROJECTS_PAGE_SIZE;
+    try {
+      setLoadingMoreFetchStatus('loading');
+      const offset = (page - 1) * PROJECTS_PAGE_SIZE;
+      const res = await fetch(
+        `/api/projects?limit=${PROJECTS_PAGE_SIZE}&offset=${offset}`
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        setError(error.message || 'fetching projects failed');
+        setLoadingMoreFetchStatus('fetchError');
+        return;
+      }
+      const { data, totalCount } = await res.json();
 
-    const res = await fetch(
-      `/api/projects?limit=${PROJECTS_PAGE_SIZE}&offset=${offset}`
-    );
-    setFetchingStatus('loading');
-    if (!res.ok) {
-      const error = await res.json();
-      setError(error.message || 'fetching projects failed');
-      setFetchingStatus('failed');
-      return;
+      setMobileProjects((prev) => {
+        const existingIds = new Set(prev.map((p: Project) => p.id));
+        const newProjects = data.filter((p: Project) => !existingIds.has(p.id));
+        return [...prev, ...newProjects];
+      });
+
+      setMobileCurrentPage(page);
+      setTotalCount(totalCount);
+      setLoadingMoreFetchStatus('success');
+    } catch {
+      setLoadingMoreFetchStatus('networkError');
     }
-    const { data, totalCount } = await res.json();
-
-    setMobileProjects((prev) => {
-      const existingIds = new Set(prev.map((p: Project) => p.id));
-      const newProjects = data.filter((p: Project) => !existingIds.has(p.id));
-      return [...prev, ...newProjects];
-    });
-
-    setMobileCurrentPage(page);
-    setTotalCount(totalCount);
   }
 
   useEffect(() => {
@@ -110,14 +120,21 @@ export default function Project() {
         pageSize={PROJECTS_PAGE_SIZE}
         onPageChange={handlePageChange}
       />
-      {/* <InfiniteScroll
-        totalCount={totalCount}
-        currentPage={currentMobilePage}
-        pageSize={PROJECTS_PAGE_SIZE}
-        onScroll={loadMore}
-        hasError={fetchingStatus === 'failed'}
-        isLoading={fetchingStatus === 'loading'}
-      /> */}
+      <div className="md:hidden">
+        <InfiniteScroll
+          totalCount={totalCount}
+          currentPage={currentMobilePage}
+          pageSize={PROJECTS_PAGE_SIZE}
+          onScroll={loadMore}
+          hasError={
+            loadingMoreFetchStatus === 'networkError' ||
+            loadingMoreFetchStatus === 'fetchError'
+          }
+          isLoading={
+            fetchingStatus === 'loading' || loadingMoreFetchStatus === 'loading'
+          }
+        />
+      </div>
     </PageWrapper>
   );
 }
