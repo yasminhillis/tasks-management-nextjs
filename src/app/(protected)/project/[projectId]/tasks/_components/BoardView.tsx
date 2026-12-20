@@ -197,7 +197,7 @@ export default function BoardView({
   }
 
   return (
-    <div className="flex gap-6 w-[990px] h-[calc(100vh-190px)] overflow-x-scroll">
+    <div className="flex gap-6 overflow-x-scroll">
       {statusArr.map((status) => (
         <TaskColumn
           key={status}
