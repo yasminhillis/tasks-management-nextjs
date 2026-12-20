@@ -47,9 +47,7 @@ export default function Sidebar() {
               <Logo isExpanded={isSidebarOpen} />
             </header>
 
-            <div
-              className={`flex flex-col gap-1`}
-            >
+            <div className={`flex flex-col gap-1`}>
               {items.map((item) => (
                 <Link
                   key={item.label}
@@ -75,23 +73,20 @@ export default function Sidebar() {
               ))}
             </div>
           </div>
-          <div className={`text-sm font-sans font-medium flex flex-col justify-start border-t border-t-[#C3C6D633]`}>
+          <div
+            className={`text-sm font-sans font-medium flex flex-col justify-start border-t border-t-[#C3C6D633]`}
+          >
             <div
               className={`text-slate-900 hidden md:flex md:items-center md:gap-2  md:py-[10px] hover:text-slate-600 transition-colors cursor-pointer ${isSidebarOpen ? 'px-3' : 'justify-center'}`}
               onClick={() => dispatch(toggleSidebar())}
             >
-              {/* <span className="material-symbols-outlined">chevron_left</span> */}
-              <CollapseIcon rotate={!isSidebarOpen}/>
+              <CollapseIcon rotate={!isSidebarOpen} />
               {isSidebarOpen && <div>Collapse</div>}
             </div>
 
-            <div className={`text-[#BA1A1A] flex items-center gap-2 py-[10px] hover:text-[#f96363] transition-colors cursor-pointer ${isSidebarOpen ? 'px-3' : 'justify-center'}`}>
-              {/* <span
-                className="material-symbols-outlined"
-                style={{ fontSize: '20px' }}
-              >
-                logout
-              </span> */}
+            <div
+              className={`text-[#BA1A1A] flex items-center gap-2 py-[10px] hover:text-[#f96363] transition-colors cursor-pointer ${isSidebarOpen ? 'px-3' : 'justify-center'}`}
+            >
               <LogoutIcon />
               {isSidebarOpen && <div>Logout</div>}
             </div>
