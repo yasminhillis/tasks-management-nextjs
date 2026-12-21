@@ -23,7 +23,7 @@ export default function LoadingCard() {
             calendar_today
           </span> */}
           {/* <div className={`w-[62.9375px] h-[16px] ${shimmer}`}></div> */}
-
+            <div></div>
         </div>
         <div className={`w-[72.9844px] h-[16px] ${shimmer}`}></div>
       </div>
