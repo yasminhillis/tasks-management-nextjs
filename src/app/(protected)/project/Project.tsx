@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import InfiniteScroll from '../_components/InfiniteScroll';
-import PageWrapper from './_components/PageWrapper';
 import ProjectsList from './ProjectsList';
 import { PROJECTS_PAGE_SIZE } from '@/lib/constants';
 import type { Project } from '@/lib/types';
@@ -108,7 +107,7 @@ export default function Project() {
   }, [currentPage]);
 
   return (
-    <PageWrapper>
+    <>
       <ProjectsList
         projects={isMobile ? mobileProjects : projects}
         loading={fetchingStatus}
@@ -135,6 +134,6 @@ export default function Project() {
           }
         />
       </div>
-    </PageWrapper>
+    </>
   );
 }

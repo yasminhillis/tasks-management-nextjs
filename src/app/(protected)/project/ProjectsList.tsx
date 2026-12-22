@@ -83,7 +83,7 @@ export default function ProjectsList({
   }
 
   return (
-    <div className="px-8">
+    <>
       {loading === 'loading' && <ProjectLoading />}
 
       {loading === 'success' && error.length === 0 && projects.length > 0 && (
@@ -116,6 +116,6 @@ export default function ProjectsList({
           />
         </>
       )}
-    </div>
+    </>
   );
 }
