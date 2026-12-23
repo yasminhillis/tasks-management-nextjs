@@ -65,7 +65,7 @@ export default function TaskDetailsModal({
           description={task?.description}
         />
       )}
-      <RightPanel status={task?.status} assignee={task?.assignee.name} reporter={task?.created_by} dueDate={task?.due_date} createdAt={task?.created_at}/>
+      <RightPanel status={task?.status} assignee={task?.assignee.name} reporter={task?.created_by.name} dueDate={task?.due_date} createdAt={task?.created_at}/>
     </div>
   );
 }

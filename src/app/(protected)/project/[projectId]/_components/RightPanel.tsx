@@ -8,7 +8,7 @@ import { formatDate } from '@/app/(protected)/_utils/formatDate';
 type RightPanelProps = {
   status: Status | undefined;
   assignee: string | null | undefined;
-  reporter: TaskUser | undefined;
+  reporter: string | undefined;
   dueDate: string | undefined;
   createdAt: string | undefined;
 };
@@ -40,7 +40,7 @@ export default function RightPanel({
       <div className="bg-green-100">
         <p>Reporter</p>
         <div className="flex">
-          <Initials name={assignee ?? ''} mode="desktop" state="success" />
+          <Initials name={reporter ?? ''} mode="desktop" state="success" />
         </div>
       </div>
 
@@ -51,7 +51,7 @@ export default function RightPanel({
 
       <div className="flex justify-between">
         <span>Created At</span>
-        <span>{formatDate(createdAt)}</span>
+        <span>{createdAt ? formatDate(createdAt) : ''}</span>
       </div>
     </aside>
   );
