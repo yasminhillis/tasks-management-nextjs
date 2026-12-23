@@ -228,6 +228,15 @@ body {
     color: #ba1a1a;
   }
 
+  .sidebar-label {
+    font-size: var(--font-size-caption-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #434654;
+  }
+
   .input-error {
     font-size: var(--font-size-error-md);
     font-weight: var(--font-weight-regular);
@@ -621,7 +630,7 @@ body {
     @apply focus-visible:outline-2 focus-visible:outline-offset-2;
     @apply focus-visible:outline-primary;
     @apply cursor-pointer;
-    @apply text-red-400
+    @apply text-red-400;
   }
 
   .table-header-label {
