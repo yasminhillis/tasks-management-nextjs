@@ -22,8 +22,8 @@ export default function RightPanel({
 }: RightPanelProps) {
   return (
     <aside className="w-[320px] border-l border-l-[#E8EDFF] flex flex-col gap-10 p-8 bg-[#F1F3FF]">
-      <div className="bg-red-100 flex flex-col gap-4 ">
-        <p>status</p>
+      <div className="flex flex-col gap-4">
+        <span className='sidebar-label'>Status</span>
         <Select className={statusColorMap['TO_DO']} options={
           status ? [{
             value: status, 
@@ -32,25 +32,27 @@ export default function RightPanel({
         } />
       </div>
 
-      <div className="bg-blue-100 flex flex-col gap-4">
-        <p>Assignee</p>
+      <div className="flex flex-col gap-4">
+        <span className='sidebar-label'>Assignee</span>
         <Select options={assignee ? [{value: assignee, label: assignee}] : []}></Select>
       </div>
 
-      <div className="bg-green-100">
-        <p>Reporter</p>
-        <div className="flex">
-          <Initials name={reporter ?? ''} mode="desktop" state="success" />
+      <div className="flex flex-col gap-4">
+        <span className='sidebar-label'>Reporter</span>
+        <div className="flex items-center gap-3">
+          <Initials name={reporter ?? ''} mode="desktop" state="success" extraStyles={'rounded-full bg-[#DAE2FF] task-card-avatar w-8 h-8'}/>
+          <span>{reporter}</span>
         </div>
       </div>
 
-      <div className="bg-yellow-100">
-        <p>Due Date</p>
-        <Select options={dueDate ? [{value: dueDate, label: dueDate}] : []}></Select>
+      <div className="flex flex-col gap-4">
+        <span className='sidebar-label'>Due Date</span>
+        {/* <Select options={dueDate ? [{value: dueDate, label: dueDate}] : []}></Select> */}
+        <input type="date" name="" id=""  value={dueDate}/>
       </div>
 
       <div className="flex justify-between">
-        <span>Created At</span>
+        <span className='sidebar-label'>Created At</span>
         <span>{createdAt ? formatDate(createdAt) : ''}</span>
       </div>
     </aside>
