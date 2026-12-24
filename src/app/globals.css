@@ -255,6 +255,14 @@ body {
     color: #737685;
   }
 
+  .status-select-label {
+  font-size: var(--font-size-caption-xs); 
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-caption-xs); 
+  letter-spacing: var(--letter-spacing-normal);
+  text-transform: uppercase;
+}
+
   .caption-md {
     font-size: var(--font-size-caption-md);
     font-weight: var(--font-weight-medium);
