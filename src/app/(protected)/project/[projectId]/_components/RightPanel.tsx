@@ -86,21 +86,27 @@ export default function RightPanel({
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 pt-4 border-t border-t-[#C3C6D633]">
         <span className="sidebar-label">Due Date</span>
         {/* <Select options={dueDate ? [{value: dueDate, label: dueDate}] : []}></Select> */}
-        <input
+        {/* <input
           type="date"
           name=""
           id=""
           value={dueDate ? dueDate?.slice(0, 10) : ''}
           onChange={(e) => console.log(e.target.value)}
+        /> */}
+
+        <input
+          type="date"
+          name=""
+          id=""
         />
       </div>
 
       <div className="flex justify-between">
         <span className="sidebar-label">Created At</span>
-        <span>{createdAt ? formatDate(createdAt) : ''}</span>
+        <span className='body-md-medium'>{createdAt ? formatDate(createdAt) : ''}</span>
       </div>
     </aside>
   );
