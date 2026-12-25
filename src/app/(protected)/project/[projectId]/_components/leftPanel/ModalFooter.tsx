@@ -1,10 +1,13 @@
 import CopyLinkIcon from '@/components/icons/CopyLinkIcon';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-export default function ModalFooter() {
+export default function ModalFooter({ projectId }: {projectId : string}) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState('');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchParams = useSearchParams();
+  const router = useRouter(); 
 
   const handleCopy = async () => {
     try {
@@ -29,7 +32,13 @@ export default function ModalFooter() {
     return () => {
       if (timerRef.current !== null) clearTimeout(timerRef.current);
     };
-  }, []);
+  }, []); 
+
+  function handleModalClose(){
+    const queryParams = searchParams.toString(); 
+    const href = `/project/${projectId}/tasks${queryParams ? `?${queryParams}` : ''}`;
+    router.replace(href)
+  }
 
   return (
     <div className="flex items-center justify-between bg-[#F1F3FF] mt-auto px-8 py-4 ">
@@ -44,7 +53,7 @@ export default function ModalFooter() {
           {copied ? 'Copied!' : copyError ? 'Failed to copy!' : 'Copy Link'}
         </span>
       </button>
-      <button className="modal-close-button">Close</button>
+      <button onClick={handleModalClose} className="modal-close-button">Close</button>
     </div>
   );
 }
