@@ -634,7 +634,7 @@ body {
   .modal-close-button {
     @apply rounded-md px-4 py-2 font-medium;
     @apply transition-colors duration-150 ease-in-out;
-    @apply hover:bg-slate-200 hover:text-slate-900;
+    @apply hover:bg-[#BA1A1A] hover:text-white hover:font-bold hover:border-none;
     @apply focus-visible:outline-2 focus-visible:outline-offset-2;
     @apply focus-visible:outline-primary;
     @apply cursor-pointer;

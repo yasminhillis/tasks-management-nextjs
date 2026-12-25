@@ -63,6 +63,7 @@ export default function TaskDetailsModal({
           id={task?.task_id}
           fetchStatus={fetchStatus}
           description={task?.description}
+          projectId={projectId}
         />
       )}
       <RightPanel status={task?.status} assignee={task?.assignee.name} reporter={task?.created_by.name} dueDate={task?.due_date} createdAt={task?.created_at}/>
