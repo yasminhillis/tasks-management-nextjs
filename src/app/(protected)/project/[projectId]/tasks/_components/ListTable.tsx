@@ -80,17 +80,11 @@ export default function ListTable({
   }
 
   useEffect(() => {
-    console.log('Fetching tasks');
     const controller = new AbortController();
     fetchTasks(currentPage, controller.signal);
     return () => controller.abort();
   }, [fetchTasks, currentPage, retryCount]);
 
-  useEffect(() => {
-    console.log('ListTable mounted');
-
-    return () => console.log('ListTable unmounted');
-  }, []);
 
   const statusColor = {
     IN_PROGRESS: { bg: '#CDDDFF', text: '#374763' },
