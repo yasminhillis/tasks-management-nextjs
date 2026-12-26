@@ -31,6 +31,7 @@ export default function ListTable({
   const router = useRouter();
   const searchParams = useSearchParams();
   const pageParam = Number(searchParams.get('page'));
+  const params = searchParams.toString();
 
   const currentPage =
     Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
@@ -79,10 +80,17 @@ export default function ListTable({
   }
 
   useEffect(() => {
+    console.log('Fetching tasks');
     const controller = new AbortController();
     fetchTasks(currentPage, controller.signal);
     return () => controller.abort();
   }, [fetchTasks, currentPage, retryCount]);
+
+  useEffect(() => {
+    console.log('ListTable mounted');
+
+    return () => console.log('ListTable unmounted');
+  }, []);
 
   const statusColor = {
     IN_PROGRESS: { bg: '#CDDDFF', text: '#374763' },
@@ -127,6 +135,8 @@ export default function ListTable({
   const isEmpty = tasks.length === 0;
   const currentTerm = searchTerm ?? '';
   const isLoading = taskFetchStatus !== 'success' || currentTerm !== loadedTerm;
+
+  
 
   return isLoading ? (
     <ListTableLoadingState />
@@ -183,57 +193,69 @@ export default function ListTable({
             </tr>
           ) : (
             <>
-              {tasks.map((task) => (
-                <tr key={task.id} className="border-t border-t-[#F1F3FF]">
-                  <td className="table-cell-id px-6 py-[18.5px]">
-                    {task.task_id}
-                  </td>
-                  <td className="table-cell-title px-6 py-[18.5px]">
-                    {task.title}
-                  </td>
-                  <td className="w-[137px] px-6 py-[18.5px]">
-                    <div
-                      className="table-status-badge status-pill bg-blue-300 whitespace-nowrap"
-                      style={{
-                        backgroundColor: statusColor[task.status as Status]?.bg,
-                        color: statusColor[task.status as Status]?.text,
-                      }}
-                    >
-                      {task.status?.replaceAll('_', ' ')}
-                    </div>
-                  </td>
-                  <td className="table-cell-date w-[139px] px-6 py-[18.5px] whitespace-nowrap">
-                    {task.due_date ? formatDate(task.due_date) : 'No due date'}
-                  </td>
-                  <td className="table-cell-assignee w-[163px] px-6 py-[18.5px] whitespace-nowrap">
-                    {task.assignee?.name ? (
-                      <div className="flex items-center gap-3">
-                        <Initials
-                          name={task.assignee.name}
-                          mode="desktop"
-                          state="success"
-                          extraStyles="w-[28px] h-[28px] task-card-avatar rounded-full bg-red-200"
-                        />
-                        <h4 className="table-cell-assignee">
-                          {task.assignee.name}
-                        </h4>
+              {tasks.map((task) => {
+                const query = params.toString();
+                const taskLink = `/project/${projectId}/tasks/${task.id}${query ? `?${query}` : ''}`;
+                return (
+                  <tr
+                    onClick={() => router.push(taskLink)}
+                    key={task.id}
+                    className="border-t border-t-[#F1F3FF] cursor-pointer"
+                  >
+                    <td className="table-cell-id px-6 py-[18.5px]">
+                      {task.task_id}
+                    </td>
+                    <td className="table-cell-title px-6 py-[18.5px]">
+                      {task.title}
+                    </td>
+                    <td className="w-[137px] px-6 py-[18.5px]">
+                      <div
+                        className="table-status-badge status-pill bg-blue-300 whitespace-nowrap"
+                        style={{
+                          backgroundColor:
+                            statusColor[task.status as Status]?.bg,
+                          color: statusColor[task.status as Status]?.text,
+                        }}
+                      >
+                        {task.status?.replaceAll('_', ' ')}
                       </div>
-                    ) : (
-                      <div className="flex items-center gap-3">
-                        <span className="rounded-full w-[28px] h-[28px] text-[#4F5F7B] bg-[#E8EDFF] inline-flex justify-center items-center">
-                          <span
-                            className="material-symbols-outlined"
-                            style={{ fontSize: '16px' }}
-                          >
-                            person_off
+                    </td>
+                    <td className="table-cell-date w-[139px] px-6 py-[18.5px] whitespace-nowrap">
+                      {task.due_date
+                        ? formatDate(task.due_date)
+                        : 'No due date'}
+                    </td>
+                    <td className="table-cell-assignee w-[163px] px-6 py-[18.5px] whitespace-nowrap">
+                      {task.assignee?.name ? (
+                        <div className="flex items-center gap-3">
+                          <Initials
+                            name={task.assignee.name}
+                            mode="desktop"
+                            state="success"
+                            extraStyles="w-[28px] h-[28px] task-card-avatar rounded-full bg-red-200"
+                          />
+                          <h4 className="table-cell-assignee">
+                            {task.assignee.name}
+                          </h4>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-3">
+                          <span className="rounded-full w-[28px] h-[28px] text-[#4F5F7B] bg-[#E8EDFF] inline-flex justify-center items-center">
+                            <span
+                              className="material-symbols-outlined"
+                              style={{ fontSize: '16px' }}
+                            >
+                              person_off
+                            </span>
                           </span>
-                        </span>
-                        <h4 className="table-cell-assignee">Unassigned</h4>
-                      </div>
-                    )}
-                  </td>
-                </tr>
-              ))}
+                          <h4 className="table-cell-assignee">Unassigned</h4>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+
               <tr>
                 <td colSpan={5} className="w-full px-6 py-4">
                   <div className="flex gap-2 justify-end">
@@ -242,7 +264,7 @@ export default function ListTable({
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1}
                     >
-                      <PreviousIcon disabled={currentPage === 1}/>
+                      <PreviousIcon disabled={currentPage === 1} />
                     </button>
                     <span className="caption-xs pr-2 pl-2">
                       Page {currentPage} of {totalPages}
@@ -252,7 +274,7 @@ export default function ListTable({
                       onClick={() => handlePageChange(currentPage + 1)}
                       disabled={currentPage === totalPages}
                     >
-                      <NextIcon disabled={currentPage === totalPages}/>
+                      <NextIcon disabled={currentPage === totalPages} />
                     </button>
                   </div>
                 </td>
