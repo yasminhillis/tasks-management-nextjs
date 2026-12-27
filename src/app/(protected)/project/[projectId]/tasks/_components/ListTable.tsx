@@ -194,7 +194,7 @@ export default function ListTable({
                   <tr
                     onClick={() => router.push(taskLink)}
                     key={task.id}
-                    className="border-t border-t-[#F1F3FF] cursor-pointer"
+                    className="border-t border-t-[#F1F3FF] cursor-pointer hover:bg-surface-low"
                   >
                     <td className="table-cell-id px-6 py-[18.5px]">
                       {task.task_id}
