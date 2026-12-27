@@ -71,7 +71,7 @@ export default function ListTable({
         setTaskFetchStatus('networkError');
       }
     },
-    [projectId, searchTerm, searchParams, router]
+    [projectId, searchTerm, params, router]
   );
 
   function retryFetchTasks() {
