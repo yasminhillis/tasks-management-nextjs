@@ -41,12 +41,14 @@ export default function ColumnPopulatedState({
         const cardLink = `/project/${projectId}/tasks/${task.id}${query ? `?${query}` : ''}`;
         return (
           <li key={task.id}>
-            <Link href={cardLink}>
+            <Link draggable={false} href={cardLink}>
               <TaskCard
                 title={task.title}
                 assigneeName={task.assignee?.name ?? 'Unassigned'}
                 dueDate={task.due_date ? formatDate(task.due_date) : ''}
-                status={statusForDisplay}
+                displayStatus={statusForDisplay}
+                id={task.task_id}
+                taskStatus={task.status}
               />
             </Link>
           </li>

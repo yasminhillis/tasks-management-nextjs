@@ -5,6 +5,8 @@ import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';
 import { useState, useEffect, useRef } from 'react';
 import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 import type { Task } from '@/lib/types';
+import { DragDropProvider, DragEndEvent, DragOverlay } from '@dnd-kit/react';
+import TaskCard from './TaskCard';
 
 export const statusColorMap = {
   TO_DO: '#94A3B8',
@@ -195,30 +197,59 @@ export default function BoardView({
       />
     );
   }
+  const [isDropped, setIsDropped] = useState(false)
 
+  function handleDragEnd(event: DragEndEvent) {
+    if (event.canceled) return;
+    const {  target, source } = event.operation;
+    if (!source || !target) return;
+    const taskId = String(source.id); 
+    const targetStatus = String(target.id)
+    // setIsDropped(target?.id === 'droppable')
+    // if (!over) return;
+    // const taskId = active.id as string;
+    // const newStatus = over.id as Status;
+    // setTaskMap()
+  }
   return (
-    <div className="flex gap-6 overflow-x-scroll">
-      {statusArr.map((status) => (
-        <TaskColumn
-          key={status}
-          statusColor={statusColorMap[status]}
-          projectId={projectId}
-          statusForRequest={status}
-          statusForDisplay={status.replaceAll('_', ' ')}
-          searchTerm={searchTerm}
-          tasks={taskMap[status]}
-          loadedTerm={loadedTerm}
-          taskCount={taskCount[status]}
-          fetchStatus={fetchStatus}
-          fetchNextPage={fetchNextPage}
-          currentPage={currentPage}
-          totalCount={taskCount}
-          pageSize={COLUMN_PAGE_SIZE}
-          isColumnLoading={isColumnLoading[status]}
-          loadMoreError={loadMoreError[status]}
-          retryLoadMore={retryLoadMore}
-        />
-      ))}
-    </div>
+    <DragDropProvider onDragEnd={handleDragEnd}>
+      <div className="flex gap-6 overflow-x-scroll">
+        {statusArr.map((status) => (
+          <TaskColumn
+            key={status}
+            statusColor={statusColorMap[status]}
+            projectId={projectId}
+            statusForRequest={status}
+            statusForDisplay={status.replaceAll('_', ' ')}
+            searchTerm={searchTerm}
+            tasks={taskMap[status]}
+            loadedTerm={loadedTerm}
+            taskCount={taskCount[status]}
+            fetchStatus={fetchStatus}
+            fetchNextPage={fetchNextPage}
+            currentPage={currentPage}
+            totalCount={taskCount}
+            pageSize={COLUMN_PAGE_SIZE}
+            isColumnLoading={isColumnLoading[status]}
+            loadMoreError={loadMoreError[status]}
+            retryLoadMore={retryLoadMore}
+          />
+        ))}
+      </div>
+        <DragOverlay>
+          {
+            (source) => {
+              <div>draggind {source.id}</div>
+              // const activeTask = taskId === source.id;
+              // return activeTask ? <TaskCard  title={task.title}
+              //                 assigneeName={task.assignee?.name ?? 'Unassigned'}
+              //                 dueDate={task.due_date ? formatDate(task.due_date) : ''}
+              //                 displayStatus={statusForDisplay}
+              //                 id={task.task_id}
+              //                 taskStatus={task.status}/> : null
+            }
+          }
+        </DragOverlay>
+    </DragDropProvider>
   );
 }

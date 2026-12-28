@@ -641,6 +641,10 @@ body {
     @apply text-red-400;
   }
 
+  .data-drop-target {
+    border: 1px solid red;
+  }
+
   .table-header-label {
     font-size: var(--font-size-label-sm); /* 11px */
     font-weight: var(--font-weight-bold);
