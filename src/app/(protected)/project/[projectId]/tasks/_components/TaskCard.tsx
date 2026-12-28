@@ -1,10 +1,13 @@
 import Initials from '@/components/Initials';
+import { useDraggable } from '@dnd-kit/react';
 
 type TaskCardProps = {
   title: string;
   assigneeName: string;
   dueDate: string;
-  status: string;
+  displayStatus: string;
+  taskStatus: string
+  id: string
 };
 
 function formatDate(dateString: string): { label: string; message: string } {
@@ -25,7 +28,7 @@ function displayDate(date: string) {
   if (formatDate(date).label === 'No Deadline specified')
     return {
       label: 'No Deadline specified',
-      status: 'none',
+      displayStatus: 'none',
       textClass: 'caption-xs-medium',
     };
   const today = new Date();
@@ -43,20 +46,20 @@ function displayDate(date: string) {
   );
 
   if (dayToday.getTime() === dueDay.getTime()) {
-    return { label: 'Today', status: 'today', textClass: 'caption-xs-muted' };
+    return { label: 'Today', displayStatus: 'today', textClass: 'caption-xs-muted' };
   }
 
   if (dueDay < dayToday) {
     return {
       label: 'Delayed',
-      status: 'delayed',
+      displayStatus: 'delayed',
       textClass: 'caption-xs-muted',
     };
   }
 
   return {
     label: formatDate(date).label,
-    status: 'upcoming',
+    displayStatus: 'upcoming',
     textClass: 'caption-xs-muted',
   };
 }
@@ -65,13 +68,19 @@ export default function TaskCard({
   title,
   assigneeName,
   dueDate,
-  status,
+  displayStatus,
+  taskStatus,
+  id
+  
 }: TaskCardProps) {
   const dateInfo = displayDate(dueDate);
-
+  const { ref } = useDraggable({
+    id: id, 
+    data: {status: taskStatus}
+  })
   return (    
-    <div className={`flex flex-col relative gap-4 rounded-md p-4 border border-[#C3C6D61A] shadow-card-subtle ${status === "BLOCKED" ? 'bg-[#FFDAD633] border border-[#BA1A1A1A]/10' : 'bg-white w-[288px]'}`}>
-      {status === 'IN PROGRESS' && (
+    <div ref={ref} className={`flex flex-col relative gap-4 rounded-md p-4 border border-[#C3C6D61A] shadow-card-subtle ${displayStatus === "BLOCKED" ? 'bg-[#FFDAD633] border border-[#BA1A1A1A]/10' : 'bg-white w-[288px]'}`}>
+      {displayStatus === 'IN PROGRESS' && (
         <div
           className="absolute left-0 top-0 bottom-0 w-1 rounded-l-lg border-l border-l-4 border-l-[#003D9B]"
           
@@ -85,17 +94,17 @@ export default function TaskCard({
             style={{
               fontSize: '14px',
               color:
-                dateInfo.status === 'delayed'
+                dateInfo.displayStatus === 'delayed'
                   ? '#BA1A1A'
-                  : dateInfo.status === 'today'
+                  : dateInfo.displayStatus === 'today'
                     ? '#003D9B'
                     : '#94A3B8',
             }}
           >
-            {dateInfo.status === 'delayed' ? 'warning' : 'calendar_today'}
+            {dateInfo.displayStatus === 'delayed' ? 'warning' : 'calendar_today'}
           </span>
           <h3
-            className={`mb-0 leading-none ${dateInfo.textClass} ${dateInfo.status === 'delayed' ? 'text-[#BA1A1A]' : dateInfo.status === 'today' ? 'text-[#003D9B]' : 'text-[#94A3B8]'}`}
+            className={`mb-0 leading-none ${dateInfo.textClass} ${dateInfo.displayStatus === 'delayed' ? 'text-[#BA1A1A]' : dateInfo.displayStatus === 'today' ? 'text-[#003D9B]' : 'text-[#94A3B8]'}`}
           >
             {dateInfo.label}
           </h3>

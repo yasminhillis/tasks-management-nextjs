@@ -4,6 +4,7 @@ import ColumnPopulatedState from './ColumnPopulatedState';
 import ColumnLoadingState from './ColumnLoadingState';
 import { shimmer } from '../../../_components/loadingStyle';
 import type { Task } from '@/lib/types';
+import { useDroppable } from '@dnd-kit/react';
 
 type TaskColumnProps = {
   statusForRequest: string;
@@ -47,9 +48,12 @@ export default function TaskColumn({
   const isLoading = fetchStatus !== 'success' || loadedTerm !== currentTerm;
   const isSearching = !!searchTerm;
   const isEmpty = tasks?.length === 0;
+  const { ref, isDropTarget } = useDroppable({
+    id: statusForRequest
+  })
 
   return (
-    <div className="flex flex-col gap-4 h-full w-[288px] max-h-[757px] min-h-0">
+    <div ref={ref} data-drop-target={isDropTarget || undefined} className="flex flex-col gap-4 h-full w-[288px] max-h-[757px] min-h-0">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div
