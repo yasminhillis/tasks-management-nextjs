@@ -204,7 +204,7 @@ export default function BoardView({
     const {  target, source } = event.operation;
     if (!source || !target) return;
     const taskId = String(source.id); 
-    const targetStatus = String(target.id)
+    const targetStatus = String(target.id) as Status
     // setIsDropped(target?.id === 'droppable')
     // if (!over) return;
     // const taskId = active.id as string;
@@ -239,7 +239,7 @@ export default function BoardView({
         <DragOverlay>
           {
             (source) => {
-              <div>draggind {source.id}</div>
+              return <div>draggind {source.id}</div>
               // const activeTask = taskId === source.id;
               // return activeTask ? <TaskCard  title={task.title}
               //                 assigneeName={task.assignee?.name ?? 'Unassigned'}
