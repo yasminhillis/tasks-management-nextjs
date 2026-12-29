@@ -43,6 +43,8 @@ export default function BoardView({
     {}
   );
 
+  const [isDropped, setIsDropped] = useState(false);
+
   const statusArr = Object.values(Status).map((status) => status);
 
   const [currentPage, setCurrentPage] = useState<Record<string, number>>({});
@@ -197,14 +199,13 @@ export default function BoardView({
       />
     );
   }
-  const [isDropped, setIsDropped] = useState(false)
 
   function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
-    const {  target, source } = event.operation;
+    const { target, source } = event.operation;
     if (!source || !target) return;
-    const taskId = String(source.id); 
-    const targetStatus = String(target.id) as Status
+    const taskId = String(source.id);
+    const targetStatus = String(target.id) as Status;
     // setIsDropped(target?.id === 'droppable')
     // if (!over) return;
     // const taskId = active.id as string;
@@ -236,20 +237,18 @@ export default function BoardView({
           />
         ))}
       </div>
-        <DragOverlay>
-          {
-            (source) => {
-              return <div>draggind {source.id}</div>
-              // const activeTask = taskId === source.id;
-              // return activeTask ? <TaskCard  title={task.title}
-              //                 assigneeName={task.assignee?.name ?? 'Unassigned'}
-              //                 dueDate={task.due_date ? formatDate(task.due_date) : ''}
-              //                 displayStatus={statusForDisplay}
-              //                 id={task.task_id}
-              //                 taskStatus={task.status}/> : null
-            }
-          }
-        </DragOverlay>
+      <DragOverlay>
+        {(source) => {
+          return <div>draggind {source.id}</div>;
+          // const activeTask = taskId === source.id;
+          // return activeTask ? <TaskCard  title={task.title}
+          //                 assigneeName={task.assignee?.name ?? 'Unassigned'}
+          //                 dueDate={task.due_date ? formatDate(task.due_date) : ''}
+          //                 displayStatus={statusForDisplay}
+          //                 id={task.task_id}
+          //                 taskStatus={task.status}/> : null
+        }}
+      </DragOverlay>
     </DragDropProvider>
   );
 }
