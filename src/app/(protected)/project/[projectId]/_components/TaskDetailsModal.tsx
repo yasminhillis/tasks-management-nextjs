@@ -6,6 +6,7 @@ import RightPanel from './RightPanel';
 import { TaskDetails, NullTaskEpic } from '@/lib/types';
 import ModalHeaderLoading from './leftPanel/ModalHeaderLoading';
 import RightPanelLoading from './RightPanelLoading';
+import ModalBodyLoading from './ModalBodyLoading';
 
 export default function TaskDetailsModal({
   taskId,
@@ -45,7 +46,9 @@ export default function TaskDetailsModal({
          <div className="flex flex-col flex-1">
               <ModalHeaderLoading />
               {/* <ModalBody description={description}/>
+              
               <ModalFooter /> */}
+              <ModalBodyLoading />
             </div>
             <RightPanelLoading />
       </div>
@@ -56,7 +59,7 @@ export default function TaskDetailsModal({
 
   return (
     <div className="flex max-h-[90vh] rounded-md w-[896px] h-[870px] bg-white shadow-modal max-w-[896px]">
-      {task && (
+      {/* {task && (
         <LeftPanel
           title={task?.title}
           epic={task?.epic}
@@ -66,7 +69,18 @@ export default function TaskDetailsModal({
           projectId={projectId}
         />
       )}
-      <RightPanel status={task?.status} assignee={task?.assignee.name} reporter={task?.created_by.name} dueDate={task?.due_date} createdAt={task?.created_at}/>
+      <RightPanel status={task?.status} assignee={task?.assignee.name} reporter={task?.created_by.name} dueDate={task?.due_date} createdAt={task?.created_at}/> */}
+
+       <div className="flex max-h-[90vh] rounded-md w-[896px] h-[870px] bg-white shadow-modal max-w-[896px]">
+         <div className="flex flex-col flex-1">
+              <ModalHeaderLoading />
+              {/* <ModalBody description={description}/>
+              
+              <ModalFooter /> */}
+              <ModalBodyLoading />
+            </div>
+            <RightPanelLoading />
+      </div>
     </div>
   );
 }
