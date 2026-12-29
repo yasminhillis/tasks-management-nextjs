@@ -7,6 +7,7 @@ import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 import type { Task } from '@/lib/types';
 import { DragDropProvider, DragEndEvent, DragOverlay } from '@dnd-kit/react';
 import TaskCard from './TaskCard';
+import { formatDate } from '@/app/(protected)/_utils/formatDate';
 
 export const statusColorMap = {
   TO_DO: '#94A3B8',
@@ -42,6 +43,8 @@ export default function BoardView({
   const [loadMoreError, setLoadMoreError] = useState<Record<string, string>>(
     {}
   );
+
+  const [isDropped, setIsDropped] = useState(false);
 
   const statusArr = Object.values(Status).map((status) => status);
 
@@ -197,14 +200,12 @@ export default function BoardView({
       />
     );
   }
-  const [isDropped, setIsDropped] = useState(false)
 
   function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
-    const {  target, source } = event.operation;
-    if (!source || !target) return;
-    const taskId = String(source.id); 
-    const targetStatus = String(target.id) as Status
+    const { target, source } = event.operation;
+    if (!source || !target) return; 
+    const taskId = String(source.id);
     // setIsDropped(target?.id === 'droppable')
     // if (!over) return;
     // const taskId = active.id as string;
@@ -236,20 +237,20 @@ export default function BoardView({
           />
         ))}
       </div>
-        <DragOverlay>
-          {
-            (source) => {
-              return <div>draggind {source.id}</div>
-              // const activeTask = taskId === source.id;
-              // return activeTask ? <TaskCard  title={task.title}
-              //                 assigneeName={task.assignee?.name ?? 'Unassigned'}
-              //                 dueDate={task.due_date ? formatDate(task.due_date) : ''}
-              //                 displayStatus={statusForDisplay}
-              //                 id={task.task_id}
-              //                 taskStatus={task.status}/> : null
-            }
-          }
-        </DragOverlay>
+      <DragOverlay>
+        {(source) => {
+          const taskId = String(source.id);
+          const activeTask = Object.values(taskMap).flat().find(task => task.task_id === taskId); 
+          console.log(activeTask, 'active task');
+          
+          return activeTask ? <TaskCard  title={activeTask.title}
+                          assigneeName={activeTask.assignee?.name ?? 'Unassigned'}
+                          dueDate={activeTask.due_date ? formatDate(activeTask.due_date) : ''}
+                          displayStatus={activeTask.status.replaceAll("_", ' ')}
+                          id={activeTask.task_id}
+                          taskStatus={activeTask.status}/> : null
+        }}
+      </DragOverlay>
     </DragDropProvider>
   );
 }
