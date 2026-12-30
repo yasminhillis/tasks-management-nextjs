@@ -2,7 +2,7 @@
 import { Status } from '@/lib/types';
 import TaskColumn from './TaskColumn';
 import ErrorScreen from '@/app/(protected)/_components/ErrorScreen';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, act } from 'react';
 import { COLUMN_PAGE_SIZE } from '@/lib/constants';
 import type { Task } from '@/lib/types';
 import { DragDropProvider, DragEndEvent, DragOverlay } from '@dnd-kit/react';
@@ -204,8 +204,44 @@ export default function BoardView({
   function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
     const { target, source } = event.operation;
-    if (!source || !target) return; 
+    // console.log(target, 'target');
+    if (!source || !target) return;
     const taskId = String(source.id);
+    console.log(target.id, 'target id');
+    const targetStatus = String(target.id)
+    console.log(taskId);
+    
+      const activeTask = Object.values(taskMap)
+            .flat()
+            .find((task) => task.task_id === taskId);
+            console.log(activeTask, 'active task');
+     const sourceStatus = String(activeTask?.status)
+     console.log(sourceStatus, 'sourse status');
+            
+
+    // setTaskMap(prev => {
+    //   console.log(prev[targetStatus], 'prev')
+    //   return prev
+    // })  
+    if (!activeTask)return;
+    
+    setTaskMap(prev => 
+      ({
+        ...prev, 
+        [targetStatus]: [...(prev[targetStatus] ?? []), activeTask], 
+        [sourceStatus]: prev[sourceStatus].filter(task => task.task_id !== activeTask.task_id),
+    }))
+
+    setTaskCount(prev => ({
+      ...prev, 
+      [targetStatus]: prev[targetStatus] + 1, 
+      [sourceStatus]: prev[sourceStatus] - 1
+    }))
+            
+    // setTaskMap(prev => ({
+    //   ...prev, 
+    //   [target]: []
+    // }))
     // setIsDropped(target?.id === 'droppable')
     // if (!over) return;
     // const taskId = active.id as string;
@@ -240,15 +276,23 @@ export default function BoardView({
       <DragOverlay>
         {(source) => {
           const taskId = String(source.id);
-          const activeTask = Object.values(taskMap).flat().find(task => task.task_id === taskId); 
-          console.log(activeTask, 'active task');
-          
-          return activeTask ? <TaskCard  title={activeTask.title}
-                          assigneeName={activeTask.assignee?.name ?? 'Unassigned'}
-                          dueDate={activeTask.due_date ? formatDate(activeTask.due_date) : ''}
-                          displayStatus={activeTask.status.replaceAll("_", ' ')}
-                          id={activeTask.task_id}
-                          taskStatus={activeTask.status}/> : null
+          const activeTask = Object.values(taskMap)
+            .flat()
+            .find((task) => task.task_id === taskId);
+          // console.log(activeTask, 'active task');
+
+          return activeTask ? (
+            <TaskCard
+              title={activeTask.title}
+              assigneeName={activeTask.assignee?.name ?? 'Unassigned'}
+              dueDate={
+                activeTask.due_date ? formatDate(activeTask.due_date) : ''
+              }
+              displayStatus={activeTask.status.replaceAll('_', ' ')}
+              id={activeTask.task_id}
+              taskStatus={activeTask.status}
+            />
+          ) : null;
         }}
       </DragOverlay>
     </DragDropProvider>
