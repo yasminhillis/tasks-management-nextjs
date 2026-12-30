@@ -204,49 +204,29 @@ export default function BoardView({
   function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
     const { target, source } = event.operation;
-    // console.log(target, 'target');
     if (!source || !target) return;
     const taskId = String(source.id);
-    console.log(target.id, 'target id');
-    const targetStatus = String(target.id)
-    console.log(taskId);
-    
-      const activeTask = Object.values(taskMap)
-            .flat()
-            .find((task) => task.task_id === taskId);
-            console.log(activeTask, 'active task');
-     const sourceStatus = String(activeTask?.status)
-     console.log(sourceStatus, 'sourse status');
-            
+    const targetStatus = String(target.id);
+    const activeTask = Object.values(taskMap)
+      .flat()
+      .find((task) => task.task_id === taskId);
+    const sourceStatus = String(activeTask?.status);
 
-    // setTaskMap(prev => {
-    //   console.log(prev[targetStatus], 'prev')
-    //   return prev
-    // })  
-    if (!activeTask)return;
-    
-    setTaskMap(prev => 
-      ({
-        ...prev, 
-        [targetStatus]: [...(prev[targetStatus] ?? []), activeTask], 
-        [sourceStatus]: prev[sourceStatus].filter(task => task.task_id !== activeTask.task_id),
-    }))
+    if (!activeTask) return;
 
-    setTaskCount(prev => ({
-      ...prev, 
-      [targetStatus]: prev[targetStatus] + 1, 
-      [sourceStatus]: prev[sourceStatus] - 1
-    }))
-            
-    // setTaskMap(prev => ({
-    //   ...prev, 
-    //   [target]: []
-    // }))
-    // setIsDropped(target?.id === 'droppable')
-    // if (!over) return;
-    // const taskId = active.id as string;
-    // const newStatus = over.id as Status;
-    // setTaskMap()
+    setTaskMap((prev) => ({
+      ...prev,
+      [targetStatus]: [...(prev[targetStatus] ?? []), activeTask],
+      [sourceStatus]: prev[sourceStatus].filter(
+        (task) => task.task_id !== activeTask.task_id
+      ),
+    }));
+
+    setTaskCount((prev) => ({
+      ...prev,
+      [targetStatus]: prev[targetStatus] + 1,
+      [sourceStatus]: prev[sourceStatus] - 1,
+    }));
   }
   return (
     <DragDropProvider onDragEnd={handleDragEnd}>
@@ -279,7 +259,6 @@ export default function BoardView({
           const activeTask = Object.values(taskMap)
             .flat()
             .find((task) => task.task_id === taskId);
-          // console.log(activeTask, 'active task');
 
           return activeTask ? (
             <TaskCard
