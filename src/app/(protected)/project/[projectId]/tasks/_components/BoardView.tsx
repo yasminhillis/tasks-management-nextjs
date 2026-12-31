@@ -173,6 +173,51 @@ export default function BoardView({
     fetchNextPage(currentPage[statusRequest] + 1, statusRequest);
   }
 
+  function handleDragEnd(event: DragEndEvent) {
+    if (event.canceled) return;
+    const { target, source } = event.operation;
+    if (!source || !target) return;
+    const taskId = String(source.id);
+    const targetStatus = target.id as Status;
+    const activeTask = Object.values(taskMap)
+      .flat()
+      .find((task) => task.task_id === taskId);
+    const sourceStatus = String(activeTask?.status);
+
+    if (!activeTask) return;
+    if (sourceStatus === targetStatus) return;
+
+    setTaskMap((prev) => ({
+      ...prev,
+      [targetStatus]: [
+        ...(prev[targetStatus] ?? []),
+        { ...activeTask, status: targetStatus },
+      ],
+      [sourceStatus]: prev[sourceStatus].filter(
+        (task) => task.task_id !== activeTask.task_id
+      ),
+    }));
+
+    // console.log(activeTask, 'active task');
+
+    setTaskCount((prev) => ({
+      ...prev,
+      [targetStatus]: prev[targetStatus] + 1,
+      [sourceStatus]: prev[sourceStatus] - 1,
+    }));
+    setIsDropped((prev) => !prev);
+  }
+
+  useEffect(() => {
+    const inProgressTasks = Object.values(taskMap)
+      .flat()
+      .find((task) => task.status === 'IN_PROGRESS');
+
+    console.log(inProgressTasks, 'inProgressTasks');
+
+    if (isDropped) console.log(taskMap, 'task map');
+  }, [isDropped]);
+
   if (error === 'fetchError') {
     return (
       <ErrorScreen
@@ -201,33 +246,6 @@ export default function BoardView({
     );
   }
 
-  function handleDragEnd(event: DragEndEvent) {
-    if (event.canceled) return;
-    const { target, source } = event.operation;
-    if (!source || !target) return;
-    const taskId = String(source.id);
-    const targetStatus = String(target.id);
-    const activeTask = Object.values(taskMap)
-      .flat()
-      .find((task) => task.task_id === taskId);
-    const sourceStatus = String(activeTask?.status);
-
-    if (!activeTask) return;
-
-    setTaskMap((prev) => ({
-      ...prev,
-      [targetStatus]: [...(prev[targetStatus] ?? []), activeTask],
-      [sourceStatus]: prev[sourceStatus].filter(
-        (task) => task.task_id !== activeTask.task_id
-      ),
-    }));
-
-    setTaskCount((prev) => ({
-      ...prev,
-      [targetStatus]: prev[targetStatus] + 1,
-      [sourceStatus]: prev[sourceStatus] - 1,
-    }));
-  }
   return (
     <DragDropProvider onDragEnd={handleDragEnd}>
       <div className="flex gap-6 overflow-x-scroll">
