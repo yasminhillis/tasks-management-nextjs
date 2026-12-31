@@ -198,8 +198,6 @@ export default function BoardView({
       ),
     }));
 
-    // console.log(activeTask, 'active task');
-
     setTaskCount((prev) => ({
       ...prev,
       [targetStatus]: prev[targetStatus] + 1,
@@ -207,16 +205,6 @@ export default function BoardView({
     }));
     setIsDropped((prev) => !prev);
   }
-
-  useEffect(() => {
-    const inProgressTasks = Object.values(taskMap)
-      .flat()
-      .find((task) => task.status === 'IN_PROGRESS');
-
-    console.log(inProgressTasks, 'inProgressTasks');
-
-    if (isDropped) console.log(taskMap, 'task map');
-  }, [isDropped]);
 
   if (error === 'fetchError') {
     return (
