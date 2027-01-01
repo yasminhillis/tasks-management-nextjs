@@ -52,9 +52,9 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
     const { taskId, status } = await req.json();
+    console.log(taskId, status, 'taskId, status');
+    
     try {
-
-
 
         const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/tasks?id=eq.${taskId}`, {
             method: 'PATCH',
