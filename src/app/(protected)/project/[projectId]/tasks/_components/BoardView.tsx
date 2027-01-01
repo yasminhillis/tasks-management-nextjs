@@ -44,8 +44,6 @@ export default function BoardView({
     {}
   );
 
-  const [isDropped, setIsDropped] = useState(false);
-
   const statusArr = Object.values(Status).map((status) => status);
 
   const [currentPage, setCurrentPage] = useState<Record<string, number>>({});
@@ -206,7 +204,6 @@ export default function BoardView({
       [targetStatus]: prev[targetStatus] + 1,
       [sourceStatus]: prev[sourceStatus] - 1,
     }));
-    // setIsDropped((prev) => !prev);
 
     try {
       const res = await fetch(`/api/tasks`, {
