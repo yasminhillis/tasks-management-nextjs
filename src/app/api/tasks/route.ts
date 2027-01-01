@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
 
         if (!res.ok) {
             const error = await res.json();
-            
+
             if (error.code === 'PGRST103') {
                 return Response.json(
                     { success: false, message: 'page is out of range', error },
@@ -47,5 +47,27 @@ export async function GET(req: NextRequest) {
         return Response.json({ success: true, message: 'tasks fetched successfully', tasks, taskCount: totalCount }, { status: res.status })
     } catch (error) {
         return Response.json({ success: false, message: 'Network error. Please try again' }, { status: 503 })
+    }
+}
+
+export async function PATCH(req: NextRequest) {
+    const { taskId, status } = await req.json();
+    try {
+
+
+
+        const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/tasks?id=eq.${taskId}`, {
+            method: 'PATCH',
+            headers: await getApiHeaders(),
+            body: JSON.stringify({ status })
+        })
+
+        if (!res.ok) {
+            const error = await res.json()
+            return Response.json({ success: false, message: 'changing task status failed', error }, { status: res.status })
+        }
+        return Response.json({success: true, message: 'task status changed successfully'}, {status: 200 })
+    } catch (error) {
+        return Response.json({ success: false, message: 'Network error. Please try again'}, { status: 500 })
     }
 }
