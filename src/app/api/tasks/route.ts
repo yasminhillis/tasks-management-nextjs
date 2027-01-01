@@ -52,7 +52,6 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
     const { taskId, status } = await req.json();
-    console.log(taskId, status, 'taskId, status');
     
     try {
 
