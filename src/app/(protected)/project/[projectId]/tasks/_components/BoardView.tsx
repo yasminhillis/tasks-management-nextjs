@@ -173,7 +173,7 @@ export default function BoardView({
     fetchNextPage(currentPage[statusRequest] + 1, statusRequest);
   }
 
-  function handleDragEnd(event: DragEndEvent) {
+  async function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
     const { target, source } = event.operation;
     if (!source || !target) return;
@@ -186,6 +186,9 @@ export default function BoardView({
 
     if (!activeTask) return;
     if (sourceStatus === targetStatus) return;
+
+    const prevTaskMap = taskMap;
+    const prevTaskCount = taskCount;
 
     setTaskMap((prev) => ({
       ...prev,
@@ -203,7 +206,22 @@ export default function BoardView({
       [targetStatus]: prev[targetStatus] + 1,
       [sourceStatus]: prev[sourceStatus] - 1,
     }));
-    setIsDropped((prev) => !prev);
+    // setIsDropped((prev) => !prev);
+
+    try {
+      const res = await fetch(`/api/tasks`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: targetStatus, taskId: activeTask.id }),
+      });
+
+      if (!res.ok) {
+        setTaskMap(prevTaskMap);
+        setTaskCount(prevTaskCount);
+      }
+    } catch (error) {
+      setTaskMap(prevTaskMap);
+      setTaskCount(prevTaskCount);
+    }
   }
 
   if (error === 'fetchError') {
